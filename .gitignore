@@ -1,0 +1,26 @@
+# Secretos: nunca subir claves de API
+.env
+.env.*
+!.env.example
+*.key
+
+# XAMPP / PHP
+vendor/
+*.log
+tmp/
+uploads/
+
+# Python (servidor MCP)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# n8n
+.n8n/
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
