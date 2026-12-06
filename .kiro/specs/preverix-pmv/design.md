@@ -83,6 +83,7 @@ erDiagram
         varchar razon_social "NOT NULL"
         varchar nombre_comercial
         varchar dominio_oficial "NOT NULL"
+        varchar pais "NOT NULL (enmienda D3-01)"
         varchar sector
     }
     ALIAS_ORGANIZACION {
@@ -93,6 +94,8 @@ erDiagram
     }
     CARGO {
         int id PK
+        varchar codigo "UNIQUE; DEMO- si es simulado (enmienda D3-03)"
+        tinyint es_simulado "NOT NULL"
         int organizacion_id FK "NOT NULL"
         int celda_matriz_id FK "NULL"
         varchar sede
@@ -119,6 +122,8 @@ erDiagram
     }
     FUENTE {
         int id PK
+        varchar codigo "UNIQUE; DEMO- si es simulada (enmienda D3-02)"
+        tinyint es_simulada "NOT NULL"
         enum tipo "enlace | documento"
         varchar url
         varchar titulo_documento
@@ -149,6 +154,7 @@ erDiagram
     EXPEDIENTE {
         int id PK
         int organizacion_id FK "NOT NULL"
+        varchar pais "NOT NULL (enmienda D3-01)"
         varchar oferta "NOT NULL"
         enum ruta "R00_R01"
         varchar objetivo "NOT NULL"
@@ -180,8 +186,10 @@ erDiagram
         int id PK
         int expediente_id FK
         int paso "NOT NULL"
+        varchar hito "NOT NULL (enmienda D3-04)"
+        varchar descripcion "NOT NULL"
         int cargo_id FK "NULL"
-        int fuente_id FK "NOT NULL"
+        int fuente_id FK "NULL (enmienda D3-04)"
         varchar responsable "NOT NULL"
         date fecha_prevista
         varchar canal "NOT NULL"
@@ -452,3 +460,17 @@ Cada criterio de aceptación de `requirements.md` tendrá un caso en `pruebas/`.
 - `UPDATE afirmacion SET valor = ...` → error `E_SOBRESCRITURA` (INV-6).
 - Persona simulada con código `PER-001` o con un correo en el nombre → rechazo (INV-8).
 - Auditor con todas las celdas con evidencia → la salida no contiene «exhaustivo» ni «completo» (R-18).
+
+---
+
+## 9. Enmiendas del Día 3
+Cambios hechos al construir la base y la aplicación. Cada uno está declarado en `docs/bitacora-dia3.md`, bloque D.
+
+| Código | Qué decía | Qué dice ahora | Por qué |
+|---|---|---|---|
+| D3-01 | `expediente` y `organizacion` no tenían país. | Columna `pais NOT NULL` en ambas tablas. | El Documento 3 exige validar en P1 cliente, país, oferta y objetivo. |
+| D3-02 | `fuente` no tenía código ni marca de simulada. | `fuente.codigo UNIQUE` y `fuente.es_simulada`, con `CHECK (es_simulada = 0 OR codigo LIKE 'DEMO-%')`. | La regla 3.3 del Documento 3 exige que toda fuente simulada lleve `DEMO-` y se muestre como «Simulado». |
+| D3-03 | `cargo` no tenía código ni marca de simulado. | `cargo.codigo UNIQUE` y `cargo.es_simulado`, con `CHECK` de `DEMO-`. | Ningún cargo de la semilla proviene de una fuente oficial real; la regla 3.3 exige marcarlos. |
+| D3-04 | `accion.fuente_id NOT NULL`. | `accion.fuente_id NULL`; se agregan `hito` y `descripcion`. | Los hitos futuros del plan (evaluación, RFQ) aún no tienen fuente; exigirla obligaría a inventarla (regla 1). |
+| D3-05 | Solo restricciones `NOT NULL`, `ENUM` y `FOREIGN KEY`. | Se agregan `CHECK` de respaldo: `fuente_id > 0`, `estado_evidencia <> ''`, `fecha_consulta >= '2000-01-01'`. | XAMPP puede venir sin modo estricto; sin estos `CHECK`, MySQL convertiría un valor inválido en `0`, `''` o `0000-00-00` con solo una advertencia. |
+| D3-06 | Pantallas P1 a P9 y carpeta `db/`. | Para el Día 3 se construyen P1 Ficha, P2 Directorio, P3 Detalle (antes P4 y P5) y P4 Registrar o corregir; carpeta `database/` y `app/config.example.php`. | Estructura y numeración exigidas por el Documento 3. Las demás pantallas siguen planificadas para los días 4 y 5. |

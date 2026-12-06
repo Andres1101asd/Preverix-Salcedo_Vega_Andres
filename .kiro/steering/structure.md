@@ -16,12 +16,13 @@ preverix-equipoN/
 │  ├─ D0.pdf
 │  ├─ validacion.md
 │  └─ adr/                   # ADR-00N-tema.md
-├─ db/
+├─ database/
 │  ├─ schema.sql             # tablas, restricciones y disparadores
-│  └─ seed_demo.sql          # datos de prueba (personas DEMO-)
+│  └─ seed.sql               # datos semilla (organización real + registros DEMO-)
 ├─ app/                      # aplicación PHP (raíz servida por XAMPP)
 │  ├─ index.php
-│  ├─ config/                # conexión PDO, lectura de .env
+│  ├─ config.example.php     # plantilla de credenciales (config.php no se sube)
+│  ├─ lib/                   # conexión PDO, catálogos, validador
 │  ├─ modelos/               # una clase por entidad
 │  ├─ servicios/             # validaciones de invariantes, cliente Gemini
 │  ├─ paginas/               # una vista por pantalla

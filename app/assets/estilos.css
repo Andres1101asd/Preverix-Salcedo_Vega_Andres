@@ -1,0 +1,93 @@
+/* PREVERIX · estilo minimalista con la paleta de Las Bambas
+   Rojo institucional #EE2724 (theme-color del sitio oficial), azul de acento, blanco y grises. */
+:root {
+  --rojo: #EE2724;
+  --rojo-suave: #fdecec;
+  --azul: #1d3c6e;
+  --azul-suave: #eaf0f8;
+  --texto: #1f2328;
+  --gris: #6b7280;
+  --borde: #e5e7eb;
+  --fondo: #fafafa;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.55 "Segoe UI", system-ui, -apple-system, Arial, sans-serif; color: var(--texto); background: var(--fondo); }
+header { background: #fff; border-top: 4px solid var(--rojo); border-bottom: 1px solid var(--borde); display: flex; align-items: center; justify-content: space-between; padding: 14px 32px; flex-wrap: wrap; gap: 10px; }
+.marca { font-weight: 800; font-size: 19px; letter-spacing: 2px; color: var(--azul); }
+.marca::before { content: ""; display: inline-block; width: 10px; height: 10px; background: var(--rojo); margin-right: 8px; vertical-align: 1px; }
+.marca small { font-weight: 400; font-size: 12px; letter-spacing: 0; color: var(--gris); margin-left: 10px; }
+nav a { color: var(--gris); text-decoration: none; margin-left: 22px; padding: 6px 0; font-size: 14px; }
+nav a:hover { color: var(--azul); }
+nav a.activo { color: var(--azul); font-weight: 600; box-shadow: inset 0 -2px 0 var(--rojo); }
+main { max-width: 1180px; margin: 0 auto; padding: 32px 32px 48px; }
+h1 { margin: 0 0 18px; font-size: 26px; font-weight: 700; color: var(--azul); }
+h2 { margin: 34px 0 12px; font-size: 17px; font-weight: 600; color: var(--azul); text-transform: uppercase; letter-spacing: 1px; }
+h2 small { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--gris); font-size: 13px; margin-left: 6px; }
+h3 { margin: 0 0 10px; font-size: 15px; color: var(--azul); }
+footer { text-align: center; font-size: 12px; color: var(--gris); padding: 20px; border-top: 1px solid var(--borde); background: #fff; }
+a { color: var(--azul); }
+a:hover { color: var(--rojo); }
+
+table { width: 100%; border-collapse: collapse; background: #fff; margin-bottom: 18px; border: 1px solid var(--borde); border-radius: 8px; overflow: hidden; }
+th, td { padding: 10px 12px; vertical-align: top; text-align: left; border-bottom: 1px solid var(--borde); }
+th { background: #fff; color: var(--gris); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .6px; border-bottom: 2px solid var(--borde); }
+tr:last-child td { border-bottom: 0; }
+tbody tr:hover td, tr:hover td { background: #fcfcfd; }
+
+.tarjeta { background: #fff; border: 1px solid var(--borde); border-radius: 10px; padding: 16px 20px; margin-bottom: 16px; }
+.tarjeta.org { border-left: 4px solid var(--rojo); }
+.tarjeta.org h2 { margin-top: 0; text-transform: none; letter-spacing: 0; font-size: 18px; }
+
+.filtros { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 20px; }
+.filtros select { padding: 7px 10px; border: 1px solid var(--borde); border-radius: 6px; background: #fff; font: inherit; font-size: 13px; color: var(--texto); }
+.filtros a { font-size: 13px; color: var(--gris); margin-left: 4px; }
+
+.formulario { background: #fff; padding: 22px 24px; border-radius: 10px; border: 1px solid var(--borde); max-width: 760px; }
+.formulario label { display: block; margin-bottom: 14px; font-weight: 600; font-size: 13px; color: var(--texto); }
+.formulario input, .formulario select { display: block; width: 100%; padding: 9px 11px; margin-top: 5px; font: inherit; font-weight: 400; border: 1px solid var(--borde); border-radius: 6px; background: #fff; }
+.formulario input:focus, .formulario select:focus, .filtros select:focus { outline: none; border-color: var(--azul); box-shadow: 0 0 0 3px var(--azul-suave); }
+fieldset { border: 0; border-top: 1px solid var(--borde); margin: 0 0 8px; padding: 14px 0 0; }
+legend { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--gris); padding-right: 8px; }
+
+button, .boton { background: var(--rojo); color: #fff; border: 0; padding: 9px 18px; border-radius: 6px; cursor: pointer; text-decoration: none; display: inline-block; font: inherit; font-size: 14px; font-weight: 600; }
+button:hover, .boton:hover { background: #c81e1b; color: #fff; }
+
+.aviso { padding: 11px 14px; border-radius: 6px; margin-bottom: 10px; font-size: 14px; border-left: 4px solid; background: #fff; }
+.aviso.error { border-color: var(--rojo); background: var(--rojo-suave); color: #8f1715; }
+.aviso.exito { border-color: #1f8a4c; background: #eaf7ef; color: #155f35; }
+.nota { color: var(--gris); font-size: 13px; }
+.vacio { color: #9ca3af; font-style: italic; }
+.idioma { font-size: 10.5px; border: 1px solid var(--borde); border-radius: 4px; padding: 0 5px; color: var(--gris); text-transform: uppercase; margin-left: 4px; }
+
+ul.afirmaciones { margin: 0; padding: 0; list-style: none; }
+ul.afirmaciones li { margin-bottom: 6px; font-size: 14px; }
+
+/* Etiquetas de estado */
+.badge { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid transparent; white-space: nowrap; font-weight: 500; vertical-align: 1px; }
+.ev-confirmado_cliente { background: #eaf7ef; color: #155f35; }
+.ev-confirmado_cliente::before, .ev-corroborado_independiente::before { content: "✔ "; }
+.ev-corroborado_independiente { background: var(--azul-suave); color: var(--azul); }
+.ev-declarado_profesional { background: #f3f4f6; color: #374151; }
+.ev-reportado_tercero { background: #fff7e6; color: #8a5a00; }
+.ev-pendiente_conflicto { background: var(--rojo-suave); color: #8f1715; }
+.ev-validado_usuario { background: #f3edfb; color: #5b2a86; }
+/* «Sugerido por PREVERIX»: nunca con el aspecto de un hecho (INV-5) */
+.badge.sugerido { background: transparent; color: #a16207; border: 1.5px dashed #d4a017; font-style: italic; }
+.badge.sugerido::before { content: "≈ "; }
+.sugerido-fila { background: repeating-linear-gradient(135deg, #fff, #fff 7px, #fffbeb 7px, #fffbeb 14px); font-style: italic; }
+.vig-vigente_con_evidencia { color: #155f35; border-color: #b7e2c6; }
+.vig-vigencia_pendiente { color: var(--gris); border-color: var(--borde); }
+.vig-historico { background: #6b7280; color: #fff; }
+.badge.simulado { background: var(--texto); color: #fff; text-transform: uppercase; letter-spacing: .8px; font-size: 9.5px; border-radius: 4px; }
+.badge.oficial { background: var(--rojo); color: #fff; border-radius: 4px; }
+.badge.sin { color: var(--rojo); border-color: #f5b5b4; background: #fff; }
+.badge.version { background: var(--azul-suave); color: var(--azul); }
+.badge.accion { background: #f3f4f6; color: #374151; }
+
+tr.historico td { color: #9ca3af; background: #fafafa; }
+tr.historico td:nth-child(2) { text-decoration: line-through; }
+.titulo-original { font-size: 20px; font-weight: 700; color: var(--azul); }
+dl { display: grid; grid-template-columns: 240px 1fr; gap: 8px 16px; margin: 6px 0 14px; }
+dt { font-size: 12px; text-transform: uppercase; letter-spacing: .6px; color: var(--gris); padding-top: 2px; }
+dd { margin: 0; }
+q { color: var(--gris); font-size: 13px; }
