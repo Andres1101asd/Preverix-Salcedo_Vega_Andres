@@ -136,6 +136,13 @@ class ClienteIA
             CURLOPT_HTTPHEADER => array_merge(['Content-Type: application/json'], $cabeceras),
             CURLOPT_POSTFIELDS => json_encode($cuerpo, JSON_UNESCAPED_UNICODE),
         ]);
+        // XAMPP en Windows suele venir sin curl.cainfo: se usa el paquete de certificados que trae XAMPP.
+        // La verificación SSL nunca se desactiva.
+        if (!ini_get('curl.cainfo')) {
+            foreach (['C:/xampp/apache/bin/curl-ca-bundle.crt', 'C:/xampp/php/extras/ssl/cacert.pem'] as $ca) {
+                if (is_readable($ca)) { curl_setopt($ch, CURLOPT_CAINFO, $ca); break; }
+            }
+        }
         $resp = curl_exec($ch);
         if ($resp === false) {
             $err = curl_error($ch);
