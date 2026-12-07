@@ -19,9 +19,14 @@ if (!isset(ESTADOS_VIGENCIA[$f['vigencia']])) $f['vigencia'] = '';
 /** Afirmaciones vigentes (no históricas) de un sujeto, con el filtro de estado aplicado. */
 function afirmaciones(string $tipo, int $id, array $f): array
 {
-    $sql = 'SELECT a.id, a.atributo, a.valor, a.estado_evidencia, a.estado_vigencia, a.version
-              FROM afirmacion a WHERE a.sujeto_tipo = ? AND a.sujeto_id = ? AND a.es_historico = 0';
-    $p = [$tipo, $id];
+    // Día 4: se muestra la fuente de cada dato; en personas se incluyen las afirmaciones de sus vínculos.
+    $sql = 'SELECT a.id, a.sujeto_tipo, a.atributo, a.valor, a.sujeto_texto, a.traduccion_es, a.estado_evidencia, a.estado_vigencia, a.version,
+                   f.codigo AS fuente_codigo
+              FROM afirmacion a JOIN fuente f ON f.id = a.fuente_id
+             WHERE ((a.sujeto_tipo = ? AND a.sujeto_id = ?)
+                    OR (? = \'persona\' AND a.sujeto_tipo = \'vinculo\' AND a.sujeto_id IN (SELECT v.id FROM vinculo v WHERE v.persona_id = ?)))
+               AND a.es_historico = 0';
+    $p = [$tipo, $id, $tipo, $id];
     if ($f['evidencia'] !== '') { $sql .= ' AND a.estado_evidencia = ?'; $p[] = $f['evidencia']; }
     if ($f['vigencia'] !== '')  { $sql .= ' AND a.estado_vigencia = ?';  $p[] = $f['vigencia']; }
     return consulta($sql . ' ORDER BY a.atributo, a.id', $p);
@@ -33,9 +38,13 @@ function lista_afirmaciones(array $afs): string
     $html = '<ul class="afirmaciones">';
     foreach ($afs as $a) {
         $cls = $a['estado_evidencia'] === 'sugerido_preverix' ? ' class="sugerido-fila"' : '';
-        $html .= '<li' . $cls . '><b>' . h($a['atributo']) . ':</b> ' . h($a['valor']) . ' '
+        $sobre = ($a['sujeto_texto'] !== null && in_array($a['sujeto_tipo'], ['organizacion', 'vinculo'], true))
+               ? ' <small>(' . h($a['sujeto_texto']) . ')</small>' : '';
+        $html .= '<li' . $cls . '><b>' . h($a['atributo']) . ':</b>' . $sobre . ' ' . h($a['valor'])
+               . ($a['traduccion_es'] ? ' <small>[es: ' . h($a['traduccion_es']) . ']</small>' : '') . ' '
                . etiqueta_evidencia($a['estado_evidencia']) . ' ' . etiqueta_vigencia($a['estado_vigencia'])
-               . ($a['version'] > 1 ? ' <span class="badge version">v' . (int)$a['version'] . '</span>' : '') . '</li>';
+               . ($a['version'] > 1 ? ' <span class="badge version">v' . (int)$a['version'] . '</span>' : '')
+               . ' <span class="fuente-cod">· ' . h($a['fuente_codigo']) . '</span></li>';
     }
     return $html . '</ul>';
 }

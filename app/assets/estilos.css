@@ -91,3 +91,14 @@ dl { display: grid; grid-template-columns: 240px 1fr; gap: 8px 16px; margin: 6px
 dt { font-size: 12px; text-transform: uppercase; letter-spacing: .6px; color: var(--gris); padding-top: 2px; }
 dd { margin: 0; }
 q { color: var(--gris); font-size: 13px; }
+
+/* Día 4 · P5 Extraer afirmaciones */
+.formulario textarea { display: block; width: 100%; padding: 9px 11px; margin-top: 5px; font: inherit; font-weight: 400; border: 1px solid var(--borde); border-radius: 6px; resize: vertical; }
+.formulario textarea[readonly] { background: #f9fafb; color: var(--gris); }
+.resumen { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.resumen span { background: #fff; border: 1px solid var(--borde); border-radius: 8px; padding: 8px 14px; font-size: 14px; }
+.resumen .ok { border-color: #b7e2c6; color: #155f35; }
+.resumen .ko { border-color: #f5b5b4; color: #8f1715; }
+.tarjeta.alerta { border-left: 4px solid #d4a017; background: #fffbeb; }
+details.tarjeta summary { cursor: pointer; }
+.fuente-cod { font-size: 11px; color: var(--gris); }

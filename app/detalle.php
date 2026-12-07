@@ -13,8 +13,9 @@ if (!$sujeto) { header('Location: directorio.php'); exit; }
 $afs = consulta('SELECT a.*, f.codigo AS f_codigo, f.titulo_documento, f.url, f.autor, f.seccion,
                         f.fecha_consulta, f.fecha_dato, f.es_simulada AS f_simulada, f.es_oficial_cliente
                    FROM afirmacion a JOIN fuente f ON f.id = a.fuente_id
-                  WHERE a.sujeto_tipo = ? AND a.sujeto_id = ?
-                  ORDER BY a.atributo, a.es_historico, a.version DESC, a.id', [$tipo, $id]);
+                  WHERE (a.sujeto_tipo = ? AND a.sujeto_id = ?)
+                     OR (? = \'persona\' AND a.sujeto_tipo = \'vinculo\' AND a.sujeto_id IN (SELECT v.id FROM vinculo v WHERE v.persona_id = ?))
+                  ORDER BY a.atributo, a.es_historico, a.version DESC, a.id', [$tipo, $id, $tipo, $id]);
 $porAtributo = [];
 foreach ($afs as $a) $porAtributo[$a['atributo']][] = $a;
 
@@ -65,7 +66,10 @@ cabecera($titulo, 'directorio');
   <?php foreach ($lista as $a): ?>
   <tr class="<?= $a['es_historico'] ? 'historico' : ($a['estado_evidencia'] === 'sugerido_preverix' ? 'sugerido-fila' : '') ?>">
     <td>v<?= (int)$a['version'] ?><?= $a['reemplaza_a_id'] ? ' <small>(reemplaza a #' . (int)$a['reemplaza_a_id'] . ')</small>' : '' ?></td>
-    <td><?= h($a['valor']) ?><?= $a['texto_literal'] ? '<br><q>' . h($a['texto_literal']) . '</q>' : '' ?></td>
+    <td><?= $a['sujeto_texto'] ? '<small>Sobre: ' . h($a['sujeto_texto']) . '</small><br>' : '' ?><?= h($a['valor']) ?>
+        <?= $a['idioma'] ? ' <span class="idioma">' . h($a['idioma']) . '</span>' : '' ?>
+        <?= $a['traduccion_es'] ? '<br><small>Traducción (campo aparte): ' . h($a['traduccion_es']) . '</small>' : '' ?>
+        <?= $a['texto_literal'] ? '<br><q>' . h($a['texto_literal']) . '</q>' : '' ?></td>
     <td><?= etiqueta_evidencia($a['estado_evidencia']) ?><br><?= etiqueta_vigencia($a['estado_vigencia']) ?></td>
     <td><?= h($a['f_codigo']) ?> <?= etiqueta_simulado((bool)$a['f_simulada']) ?><?= $a['es_oficial_cliente'] ? ' <span class="badge oficial">Oficial</span>' : '' ?><br>
         <?= $a['url'] ? '<a href="' . h($a['url']) . '" target="_blank" rel="noopener">' . h($a['titulo_documento']) . '</a>' : h($a['titulo_documento']) ?>

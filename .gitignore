@@ -22,7 +22,8 @@ venv/
 # Sistema y editores
 .DS_Store
 Thumbs.db
-.vscode/
+.vscode/*
+!.vscode/mcp.json
 .idea/
 
 # Configuración local de la app (credenciales)
