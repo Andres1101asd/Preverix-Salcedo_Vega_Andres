@@ -1,0 +1,10 @@
+{
+  "afirmaciones": [
+    {
+      "sujeto": "Gerente de Abastecimiento",
+      "atributo": "titulo",
+      "valor": "Gerente de Abastecimiento",
+      "estado_evidencia": "confirmado_cliente"
+    }
+  ]
+}

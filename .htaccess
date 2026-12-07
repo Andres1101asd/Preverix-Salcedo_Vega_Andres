@@ -1,0 +1,6 @@
+# Apache (XAMPP): el repositorio vive dentro de htdocs, así que se bloquea
+# el acceso web a secretos y a carpetas que no son la aplicación.
+<FilesMatch "^\.env">
+    Require all denied
+</FilesMatch>
+RedirectMatch 403 ^/[^/]+/(mcp|prompts|database|pruebas|\.git|\.kiro|\.vscode)(/|$)

@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "preverix": {
+      "type": "stdio",
+      "command": "${workspaceFolder}/mcp/.venv/Scripts/python.exe",
+      "args": ["${workspaceFolder}/mcp/servidor.py"]
+    }
+  }
+}

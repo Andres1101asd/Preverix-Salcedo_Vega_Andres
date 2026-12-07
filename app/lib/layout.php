@@ -8,6 +8,7 @@ function cabecera(string $titulo, string $activa): void
         'ficha'      => ['ficha.php', 'P1 · Ficha de expediente'],
         'directorio' => ['directorio.php', 'P2 · Directorio'],
         'afirmacion' => ['afirmacion.php', 'P4 · Registrar o corregir'],
+        'extraer'    => ['extraer.php', 'P5 · Extraer afirmaciones'],
     ];
     echo '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">';
     echo '<meta name="viewport" content="width=device-width, initial-scale=1">';
@@ -23,7 +24,7 @@ function cabecera(string $titulo, string $activa): void
 
 function pie(): void
 {
-    echo '</main><footer>PMV PREVERIX · Día 3 · Las personas, cargos y fuentes con código DEMO- son simulados.</footer></body></html>';
+    echo '</main><footer>PMV PREVERIX · Día 4 · Las personas, cargos y fuentes con código DEMO- son simulados.</footer></body></html>';
 }
 
 function aviso(string $tipo, string $texto): void
