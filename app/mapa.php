@@ -12,11 +12,12 @@ cabecera('Auditor de vacíos y mapa', 'mapa');
 ?>
 <p class="nota">El auditor es código sin IA (<code>app/lib/Auditor.php</code>): recorre las nueve celdas de la matriz del D0 y cuenta las afirmaciones vigentes de los cargos de cada familia y nivel. Ejecutado el <?= h(date('Y-m-d H:i:s')) ?>.</p>
 <p>
-  <a class="boton" href="mapa.php">Ejecutar auditor sobre la base</a>
+  <a class="boton" href="mapa.php?ejecutar=1">Ejecutar auditor sobre la base</a>
   <a class="boton secundario" href="mapa.php?simular=cubierto">A2 · Simular que todas las celdas tienen evidencia</a>
   <a href="api/auditoria.php" target="_blank">Ver JSON del auditor</a>
 </p>
 <?php if ($simular) aviso('error', $aud['simulacion']); ?>
+<?php if (isset($_GET['ejecutar'])) aviso('exito', 'Auditor ejecutado el ' . date('Y-m-d H:i:s') . ': ' . $aud['total_vacios'] . ' vacío(s) en ' . $aud['total_celdas'] . ' celdas.'); ?>
 
 <h2>Mapa familia × nivel</h2>
 <?= mapa_html($aud, true, $celdaId ?: null) ?>
