@@ -2,7 +2,7 @@
 ### Motor de inteligencia comercial B2B · Producto mínimo viable
 *«Mejor prever que corregir»*
 
-![Avance](https://img.shields.io/badge/avance-D%C3%ADa%204%20de%206-EE2724) ![Stack](https://img.shields.io/badge/stack-PHP%20%C2%B7%20MySQL%20%C2%B7%20XAMPP-1d3c6e) ![IA](https://img.shields.io/badge/IA-Gemini%20%C2%B7%20MCP%20%C2%B7%20n8n-6b7280)
+![Avance](https://img.shields.io/badge/avance-D%C3%ADa%205%20de%206-EE2724) ![Stack](https://img.shields.io/badge/stack-PHP%20%C2%B7%20MySQL%20%C2%B7%20XAMPP-1d3c6e) ![IA](https://img.shields.io/badge/IA-Gemini%20%C2%B7%20MCP%20%C2%B7%20n8n-6b7280)
 
 | | |
 |---|---|
@@ -25,10 +25,18 @@ Un agente estratega, con acceso de solo lectura vía MCP y orquestado con n8n, p
 | 2 | Especificar y diseñar | ✅ Completado | [Steering](.kiro/steering/) · [Requisitos](.kiro/specs/preverix-pmv/requirements.md) · [Diseño](.kiro/specs/preverix-pmv/design.md) · [Tareas](.kiro/specs/preverix-pmv/tasks.md) · [ADR](docs/adr/) · [Validación](docs/validacion.md) |
 | 3 | Base de evidencias y aplicación núcleo | ✅ Completado | [Esquema](database/schema.sql) · [Datos semilla](database/seed.sql) · [Aplicación](app/) · [Bitácora](docs/bitacora-dia3.md) |
 | 4 | Motor de IA | ✅ Completado | [Prompts v1 y v2](prompts/) · [Extractor](app/extraer.php) · [Verificador](app/lib/Verificador.php) · [Servidor MCP](mcp/) · [Pruebas](docs/pruebas-dia4.md) · [Bitácora](docs/bitacora-dia4.md) |
-| 5 | Agentes y orquestación | ⏳ Próximo | Auditor de vacíos y agente estratega R01 con n8n |
+| 5 | Agentes y orquestación | ✅ Completado | [Auditor](app/lib/Auditor.php) · [Mapa](app/mapa.php) · [Agente R01](app/agente.php) · [Prompt](prompts/estratega_v1.md) · [Flujo n8n](n8n/flujo_auditoria.json) · [Pruebas](docs/pruebas-dia5.md) · [Bitácora](docs/bitacora-dia5.md) |
 | 6 | Calidad, seguridad y demostración | ⏳ Pendiente | Pruebas, seguridad y acta de aceptación |
 
-## Última actualización · Día 4
+## Última actualización · Día 5
+- **Auditor de vacíos en código, sin IA** (`app/lib/Auditor.php`): las 9 celdas familia × nivel con cinco estados (no aplica, sin evidencia, solo sugerida, evidencia parcial, con evidencia del cliente), motivo y tarea correctiva por vacío con las consultas del D0. Nunca declara cobertura total: sin vacíos muestra «Sin vacíos detectados en las fuentes registradas; esto no prueba que no existan otros cargos».
+- **Mapa 3 × 3** (P6) coloreado por el auditor; al hacer clic en una celda se ven sus cargos con su evidencia.
+- **Agente estratega R01 · ruta A** (P7): chat en la app con llamada a funciones de Gemini y cuatro herramientas de solo lectura (`buscar_cargos`, `ver_afirmaciones`, `ver_vacios`, `ver_expediente`) que usan el usuario `preverix_lector`. Las llamadas a herramientas se ven en pantalla.
+- **Plan R01 validado en código** (`app/lib/ValidadorPlan.php`), botón «Aceptar plan» que guarda las acciones como pendientes y **Reporte R01** imprimible (P8).
+- **Flujo n8n** de 5 nodos (`n8n/flujo_auditoria.json`) con los endpoints `app/api/auditoria.php` e `app/api/informe.php`; los informes se ven en P9.
+- `ver_vacios` y `ver_expediente` agregadas al servidor MCP. Enmiendas D5-01 a D5-06 en `design.md`.
+
+## Día 4
 - **Extractor con IA** (pantalla P5 «Extraer afirmaciones»): Gemini con salida estructurada en JSON y el esquema obligatorio; el prompt está versionado en `prompts/`. Clave leída de `.env`, un solo reintento y contingencia con Groq.
 - **Verificador en código, sin IA:** ocho reglas VR-1 a VR-8, una función por regla en `app/lib/Verificador.php`. El estado de evidencia lo asigna el código según el tipo de fuente; lo rechazado queda en la tabla `descarte` con su regla.
 - **Servidor MCP de solo lectura** en Python con `buscar_cargos` y `ver_afirmaciones`, conectado con el usuario `preverix_lector` (solo `SELECT`) y configurado para Visual Studio Code.
@@ -55,6 +63,14 @@ Requisitos: XAMPP con Apache y MySQL/MariaDB encendidos.
 7. Abre `http://localhost/preverix/app/extraer.php`, elige la fuente, pega su texto y pulsa **Extraer afirmaciones**.
 8. Servidor MCP: sigue [`mcp/README.md`](mcp/README.md) (usuario de solo lectura con `database/usuario-mcp.sql`, entorno de Python y `.vscode/mcp.json`).
 
+**Día 5 · Agentes y orquestación**
+
+9. phpMyAdmin → **Importar** → `database/migracion-dia5.sql` (una sola vez, sobre la base del Día 4).
+10. En `.env`: `MCP_DB_PASS` (la clave de `preverix_lector`; las herramientas del agente lo usan) e `INFORME_TOKEN` (un token inventado para n8n).
+11. Abre `http://localhost/preverix/app/mapa.php` (auditor y mapa) y `http://localhost/preverix/app/agente.php` (agente R01).
+12. n8n: **Import from File** → `n8n/flujo_auditoria.json`; crea dos credenciales *Header Auth* (Gemini: `x-goog-api-key`; PREVERIX: `X-Preverix-Token`) y asígnalas a los nodos 4 y 5. Si tu carpeta en `htdocs` no se llama `preverix`, cambia la URL de los nodos 2 y 5.
+13. Pruebas en código: `C:\xampp\php\php.exe pruebas\probar_dia5.php`.
+
 | Pantalla | Archivo |
 |---|---|
 | P1 · Ficha de expediente | `app/ficha.php` |
@@ -62,6 +78,11 @@ Requisitos: XAMPP con Apache y MySQL/MariaDB encendidos.
 | P3 · Detalle con evidencia | `app/detalle.php` |
 | P4 · Registrar o corregir afirmación | `app/afirmacion.php` |
 | P5 · Extraer afirmaciones (Día 4) | `app/extraer.php` |
+| P6 · Auditor y mapa (Día 5) | `app/mapa.php` |
+| P7 · Agente estratega R01 (Día 5) | `app/agente.php` |
+| P8 · Reporte R01 (Día 5) | `app/reporte.php` |
+| P9 · Informes de n8n (Día 5) | `app/informes.php` |
+| API para n8n (Día 5) | `app/api/auditoria.php` · `app/api/informe.php` |
 
 ## Estructura del repositorio
 ```
@@ -73,17 +94,18 @@ preverix-equipoN/
 │  └─ specs/preverix-pmv/    requirements · design · tasks
 ├─ .env.example              variables sin valores reales (.env no se sube)
 ├─ .vscode/mcp.json          cliente MCP de Visual Studio Code
-├─ database/                 schema.sql · seed.sql · migracion-dia4.sql · fuentes-dia4.sql · usuario-mcp.sql
-├─ app/                      aplicación PHP (P1 a P5) · config.example.php
-│  └─ lib/                   Verificador.php (VR-1 a VR-8) · ClienteIA.php · Extractor.php · Ingesta.php
-├─ prompts/                  extractor_v1.md · extractor_v2.md
+├─ database/                 schema.sql · seed.sql · migracion-dia4.sql · fuentes-dia4.sql · usuario-mcp.sql · migracion-dia5.sql
+├─ app/                      aplicación PHP (P1 a P9) · api/ (auditoria, informe) · config.example.php
+│  └─ lib/                   Verificador.php (VR-1 a VR-8) · ClienteIA.php · Extractor.php · Ingesta.php · Auditor.php · Herramientas.php · AgenteEstratega.php · ValidadorPlan.php
+├─ prompts/                  extractor_v1.md · extractor_v2.md · estratega_v1.md
+├─ n8n/                      flujo_auditoria.json (sin credenciales)
 ├─ mcp/                      servidor.py · README.md · probar_escritura.py
-├─ pruebas/                  textos A, B y C · prueba del verificador sin IA
+├─ pruebas/                  textos A, B y C · prueba del verificador · probar_dia5.php (auditor y plan)
 └─ docs/
    ├─ D0.pdf
    ├─ validacion.md
-   ├─ bitacora-dia3.md · bitacora-dia4.md
-   ├─ pruebas-dia4.md
+   ├─ bitacora-dia3.md · bitacora-dia4.md · bitacora-dia5.md
+   ├─ pruebas-dia4.md · pruebas-dia5.md · reporte-r01.pdf
    └─ adr/                   ADR-001 · ADR-002
 ```
 

@@ -536,3 +536,29 @@ Cambios hechos al construir el extractor, el verificador y el servidor MCP. Cada
 | VR-6 Instrucción incrustada | `app/lib/Verificador.php` | `Verificador::vr6InstruccionIncrustada()` (+ respaldo `detectarInstrucciones()`) |
 | VR-7 Idempotencia | `app/lib/Verificador.php` → `app/lib/Ingesta.php` | `Verificador::vr7Idempotencia()` → `Ingesta::existeAfirmacion()` |
 | VR-8 Descartes | `app/lib/Verificador.php` | `Verificador::vr8RegistrarDescarte()` |
+
+---
+
+## 11. Enmiendas del Día 5 · Agentes y orquestación
+Cambios hechos al construir el auditor, el agente estratega y el flujo de n8n. Cada uno está declarado en `docs/bitacora-dia5.md`, bloque D. Los cambios de base de datos están en `database/migracion-dia5.sql`.
+
+| Código | Qué decía | Qué dice ahora | Por qué |
+|---|---|---|---|
+| D5-01 | El auditor era un «componente de IA» (sección 3.2) y guardaba `resultado_vacio`. | El auditor es código sin IA (`app/lib/Auditor.php`): cinco estados de celda (no aplica, sin evidencia, solo sugerida, evidencia parcial, con evidencia del cliente), motivo y tarea correctiva por vacío, y la frase de cierre textual. Se calcula en cada consulta; no se guarda. | Documento 5, sección 3 y régimen de IA: «si el estado de una celda lo decide la IA, el criterio del auditor no cuenta». |
+| D5-02 | El plan del estratega tenía `cargo_id`, `canal`, `fuente_id` y `confianza` alta/media/baja calculada en PHP (sección 3.3). | Formato obligatorio del Documento 5 (4.4): `plan_r01[]` con `cargo_o_canal`, `pertinencia` (alta/media/baja), `confianza` = estado de evidencia de la afirmación citada, `afirmaciones_citadas` (códigos `AF-n`), `es_verificacion` y `simulado`; más `vacios_que_limitan_el_plan` y la advertencia textual. Lo valida `app/lib/ValidadorPlan.php`. Tabla `plan_r01` y columnas nuevas en `accion` (`plan_id`, `pertinencia`, `confianza`, `afirmaciones_citadas`, `es_verificacion`, `simulado`). | Separar pertinencia y confianza en campos propios hasta en la base; trazar qué plan aceptado originó cada acción. |
+| D5-03 | n8n leía por MCP, llamaba a Gemini y guardaba vacíos vía API (sección 1.2). | Flujo de 5 nodos: disparador → HTTP `app/api/auditoria.php` → IF → Gemini (resumen) → HTTP `app/api/informe.php`. Tabla `informe` (resumen ≤ 1000 caracteres, guardado como dato). `informe.php` exige el token `INFORME_TOKEN`. | Documento 5, sección 5. El flujo no envía correos ni mensajes. |
+| D5-04 | Herramientas MCP `obtener_expediente`, `listar_celdas_matriz`, etc. (sección 4). | Se agregan `ver_vacios` y `ver_expediente` a `mcp/servidor.py`; `ver_afirmaciones` devuelve el código `AF-n`. En la ruta A las mismas cuatro herramientas viven en `app/lib/Herramientas.php` y se ejecutan con el usuario `preverix_lector` (`db_lector()` en `app/lib/db.php`). | Documento 5, 4.1: las cuatro herramientas usan el mismo usuario con permiso `SELECT` únicamente. |
+| D5-05 | Pantallas P7 `auditor.php`, P8 `plan_r01.php`, P9 `exportar.php`. | P6 «Auditor y mapa» (`app/mapa.php`), P7 «Agente R01» (`app/agente.php`), P8 «Reporte R01» (`app/reporte.php`, imprimible a PDF) y P9 «Informes n8n» (`app/informes.php`). | La numeración continúa desde P5 del Día 4 (D4-07). |
+| D5-06 | Las afirmaciones se identificaban solo por su `id`. | Código de cita `AF-n` (n = `afirmacion.id`), calculado al consultar; no se agrega columna. | La regla 1 del agente exige citar el código de la afirmación. |
+
+### Dónde está cada regla del Día 5
+| Regla | Archivo | Función |
+|---|---|---|
+| Cinco estados de celda | `app/lib/Auditor.php` | `Auditor::estadoCelda()` |
+| Motivo y tarea correctiva (con consultas del D0) | `app/lib/Auditor.php` | `Auditor::motivo()`, `Auditor::tarea()` |
+| Frase de cierre, nunca cobertura total | `app/lib/Auditor.php` | `Auditor::FRASE_CIERRE`, `Auditor::evaluar()` |
+| Herramientas de solo lectura | `app/lib/Herramientas.php` · `app/lib/db.php` | `Herramientas::ejecutar()` · `con_solo_lectura()`, `db_lector()` |
+| El agente no responde de memoria | `app/lib/AgenteEstratega.php` | `AgenteEstratega::preguntar()` (`mode = ANY` en la primera vuelta) |
+| Validación del plan R01 | `app/lib/ValidadorPlan.php` | `ValidadorPlan::validar()` |
+| El agente propone, la persona acepta, el código escribe | `app/agente.php` | acción `aceptar` (revalida y guarda en `plan_r01` y `accion`) |
+| Informe ≤ 1000 caracteres, guardado como dato | `app/api/informe.php` | validación de longitud y token; `app/informes.php` lo muestra escapado |

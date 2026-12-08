@@ -131,7 +131,7 @@ class ClienteIA
         return (string)(json_decode($resp, true)['choices'][0]['message']['content'] ?? '');
     }
 
-    private static function post(string $url, array $cabeceras, array $cuerpo): array
+    public static function post(string $url, array $cabeceras, array $cuerpo): array
     {
         if (!function_exists('curl_init')) {
             return self::postSinCurl($url, $cabeceras, $cuerpo);

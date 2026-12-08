@@ -27,3 +27,10 @@ Defensa en dos capas: el usuario `preverix_lector` solo tiene `GRANT SELECT`, y 
    ```
    Resultado esperado: `1142: INSERT command denied to user 'preverix_lector'@'localhost' for table preverix.persona`.
    Alternativa: `C:\xampp\mysql\bin\mysql.exe -u preverix_lector -p preverix` y escribir el `INSERT`.
+
+## Día 5 · herramientas nuevas
+- `ver_vacios()`: resultado del auditor de vacíos (mismas reglas que `app/lib/Auditor.php`, en código y sin IA).
+- `ver_expediente()`: ficha del caso, canales oficiales registrados y las seis acciones R01 con su estado.
+- `ver_afirmaciones()` devuelve ahora el código de cita `AF-n` de cada afirmación.
+
+En la ruta A el agente de la aplicación PHP usa estas mismas cuatro herramientas (`app/lib/Herramientas.php`) con el mismo usuario `preverix_lector`.
