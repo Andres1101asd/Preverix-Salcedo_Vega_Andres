@@ -13,9 +13,9 @@
 ## B. Versiones del prompt del agente
 | Versión | Archivo | Qué cambió | Por qué |
 |---|---|---|---|
-| v1 | [`prompts/estratega_v1.md`](../prompts/estratega_v1.md) | Primera versión: uso obligatorio de herramientas, las siete reglas del Documento 5 (4.3) y el formato JSON del plan R01 con cada acción encabezada por su hito. | Cubre A3, A4 y A5. |
+| v1 | [`prompts/estratega_v1.md`](../prompts/estratega_v1.md) | Primera versión redactada por el equipo: rol de asesor comercial, uso obligatorio de herramientas, las siete reglas del Documento 5 (4.3) y el formato JSON del plan R01 con cada acción encabezada por su hito. | Cubre A3, A4 y A5. |
 
-**Origen del prompt:** la v1 se redactó con apoyo del agente de código (Claude) a partir de las siete reglas del Documento 5 (4.3) y del formato obligatorio del plan (4.4); el estudiante la revisó y la adoptó como versión del equipo. Si una prueba falla por el prompt, se crea `estratega_v2.md` (sin sobrescribir la v1) y se agrega aquí la fila con la prueba que lo motivó.
+**Origen del prompt:** se partió de un borrador del agente de código con las siete reglas del Documento 5 (4.3). El estudiante reescribió con sus palabras el rol del agente («asesor comercial de PREVERIX»), la forma de trabajar con las herramientas y las siete reglas, y redactó de nuevo el encabezado y las notas de diseño. Se conservó sin cambios el bloque del formato JSON del plan R01, porque `ValidadorPlan.php` revisa ese formato exacto. Si una prueba falla por el prompt, se crea `estratega_v2.md` (sin sobrescribir la v1) y se agrega aquí la fila con la prueba que lo motivó.
 
 ## C. Dónde está cada regla
 | Regla | Archivo | Función |
