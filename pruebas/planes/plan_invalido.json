@@ -1,0 +1,78 @@
+{
+  "plan_r01": [
+    {
+      "paso": 1,
+      "accion": "Registro: registrar la empresa en el formulario oficial «Registro para Proveedores»",
+      "cargo_o_canal": "Registro para Proveedores (lasbambas.com)",
+      "pertinencia": "alta",
+      "confianza": "alta",
+      "afirmaciones_citadas": [
+        "AF-1"
+      ],
+      "es_verificacion": false,
+      "simulado": false
+    },
+    {
+      "paso": 2,
+      "accion": "Categoría: declarar la categoría de bienes FRP/PRFV en el registro",
+      "cargo_o_canal": "Registro para Proveedores (lasbambas.com)",
+      "pertinencia": "alta",
+      "confianza": "confirmado_cliente",
+      "afirmaciones_citadas": [],
+      "es_verificacion": false,
+      "simulado": false
+    },
+    {
+      "paso": 3,
+      "accion": "Interlocutor: identificar por el canal oficial al responsable de compras de bienes (cargo simulado)",
+      "cargo_o_canal": "DEMO-C02",
+      "pertinencia": "alta",
+      "confianza": "confirmado_cliente",
+      "afirmaciones_citadas": [
+        "AF-6"
+      ],
+      "es_verificacion": false,
+      "simulado": false
+    },
+    {
+      "paso": 4,
+      "accion": "Presentación: enviar fichas técnicas por el canal oficial",
+      "cargo_o_canal": "DEMO-C02",
+      "pertinencia": "alta",
+      "confianza": "corroborado_independiente",
+      "afirmaciones_citadas": [
+        "AF-7"
+      ],
+      "es_verificacion": false,
+      "simulado": true
+    },
+    {
+      "paso": 5,
+      "accion": "Evaluación: verificar el área de procura de proyectos antes de considerarla",
+      "cargo_o_canal": "DEMO-C08",
+      "pertinencia": "media",
+      "confianza": "pendiente_conflicto",
+      "afirmaciones_citadas": [
+        "AF-15"
+      ],
+      "es_verificacion": false,
+      "simulado": true
+    },
+    {
+      "paso": 6,
+      "accion": "Solicitud de cotización: registrar la RFQ cuando llegue por el canal oficial",
+      "cargo_o_canal": "Canal oficial de proveedores",
+      "pertinencia": "alta",
+      "confianza": "confirmado_cliente",
+      "afirmaciones_citadas": [
+        "AF-1"
+      ],
+      "es_verificacion": false,
+      "simulado": false
+    }
+  ],
+  "vacios_que_limitan_el_plan": [
+    "Procura de proyectos · Jefatura: solo sugerida"
+  ],
+  "advertencia": "El plan no garantiza una solicitud de cotización."
+}

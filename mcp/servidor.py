@@ -1,9 +1,11 @@
 """
 PREVERIX · Servidor MCP de SOLO LECTURA (Documento 4, sección 5).
 
-Expone la base de evidencias a los agentes (Día 5) con dos herramientas de consulta:
-  - buscar_cargos(familia, nivel, solo_sin_titular)
-  - ver_afirmaciones(codigo)
+Expone la base de evidencias a los agentes con cuatro herramientas de consulta:
+  - buscar_cargos(familia, nivel, solo_sin_titular)      (Día 4)
+  - ver_afirmaciones(codigo)                             (Día 4; desde el Día 5 cada afirmación trae su código AF-n)
+  - ver_vacios()                                         (Día 5: resultado del auditor de vacíos)
+  - ver_expediente()                                     (Día 5: ficha del caso y acciones R01)
 No existe ninguna herramienta de escritura. Se conecta con un usuario propio de MySQL que
 solo tiene permiso SELECT (database/usuario-mcp.sql); nunca con root. Además, la sesión se
 abre en modo READ ONLY como segunda barrera (ADR-002).
@@ -178,7 +180,130 @@ def ver_afirmaciones(codigo: str, incluir_historico: bool = False) -> dict:
     filas = consultar(base + where + " ORDER BY a.atributo, a.version DESC, a.id", params)
     for f in filas:
         f["es_historico"] = bool(f["es_historico"])
+        f["codigo"] = f"AF-{f.pop('id')}"
     return {"sujeto": sujeto, "total": len(filas), "afirmaciones": filas}
+
+
+# ---------------------------------------------------------------------------
+# Día 5 · Auditor de vacíos (CÓDIGO, sin IA). Mismas reglas que app/lib/Auditor.php.
+# ---------------------------------------------------------------------------
+FRASE_CIERRE = "Sin vacíos detectados en las fuentes registradas; esto no prueba que no existan otros cargos"
+ESTADOS_CELDA = {
+    "no_aplica": "No aplica",
+    "sin_evidencia": "Sin evidencia",
+    "solo_sugerida": "Solo sugerida",
+    "evidencia_parcial": "Evidencia parcial",
+    "con_evidencia_cliente": "Con evidencia del cliente",
+}
+ESTADOS_VACIO = ("sin_evidencia", "solo_sugerida", "evidencia_parcial")
+
+
+def estado_celda(aplica: bool, afs: list[dict]) -> str:
+    if not aplica:
+        return "no_aplica"
+    if not afs:
+        return "sin_evidencia"
+    if any(a["estado_evidencia"] in ("confirmado_cliente", "corroborado_independiente")
+           and a["estado_vigencia"] == "vigente_con_evidencia" for a in afs):
+        return "con_evidencia_cliente"
+    if all(a["estado_evidencia"] in ("sugerido_preverix", "pendiente_conflicto") for a in afs):
+        return "solo_sugerida"
+    return "evidencia_parcial"
+
+
+@mcp.tool()
+def ver_vacios() -> dict:
+    """Resultado del auditor de vacíos (solo lectura, calculado en código sin IA).
+
+    Recorre las 9 celdas familia × nivel de la matriz del D0 y devuelve, por celda, su estado
+    (no aplica, sin evidencia, solo sugerida, evidencia parcial, con evidencia del cliente) y,
+    por cada vacío, el motivo y una tarea correctiva con las consultas previstas en la matriz.
+    Nunca declara cobertura total.
+    """
+    celdas = consultar("""
+        SELECT id AS celda_id, familia, nivel, aplica, prioridad, consulta_es, consulta_en
+          FROM celda_matriz WHERE expediente_id = 1
+         ORDER BY FIELD(familia, 'compras_bienes', 'materiales_almacenes', 'procura_proyectos'),
+                  FIELD(nivel, 'gerencia', 'jefatura', 'profesional')""")
+    afs = consultar("""
+        SELECT CONCAT('AF-', a.id) AS codigo, c.familia, c.nivel, a.estado_evidencia, a.estado_vigencia
+          FROM afirmacion a
+          JOIN cargo c ON (a.sujeto_tipo = 'cargo' AND c.id = a.sujeto_id)
+                       OR (a.sujeto_tipo = 'vinculo' AND c.id = (SELECT v.cargo_id FROM vinculo v WHERE v.id = a.sujeto_id))
+         WHERE a.es_historico = 0""")
+    cargos = consultar("SELECT codigo, familia, nivel FROM cargo ORDER BY codigo")
+    salida, vacios = [], []
+    for c in celdas:
+        propias = [a for a in afs if a["familia"] == c["familia"] and a["nivel"] == c["nivel"]]
+        cods = [x["codigo"] for x in cargos if x["familia"] == c["familia"] and x["nivel"] == c["nivel"]]
+        estado = estado_celda(bool(c["aplica"]), propias)
+        nombre = f"{c['familia']} · {c['nivel']}"
+        salida.append({"celda_id": c["celda_id"], "celda": nombre, "estado": estado,
+                       "estado_texto": ESTADOS_CELDA[estado], "prioridad": c["prioridad"],
+                       "cargos": cods, "afirmaciones": [a["codigo"] for a in propias]})
+        if estado in ESTADOS_VACIO:
+            citadas = ", ".join(a["codigo"] for a in propias)
+            motivo = {
+                "sin_evidencia": "Ninguna afirmación vigente apunta a un cargo de esta familia y este nivel. "
+                                 "Un resultado vacío no demuestra que el cargo no exista.",
+                "solo_sugerida": f"Todas las afirmaciones de la celda están en «Sugerido por PREVERIX» o "
+                                 f"«Pendiente o en conflicto» ({citadas}); no cuentan como evidencia.",
+                "evidencia_parcial": f"Hay afirmaciones de tercero o declaradas por el profesional ({citadas}), pero "
+                                     f"ninguna confirmada por el cliente ni corroborada con vigencia «vigente con evidencia».",
+            }[estado]
+            sujetos = ", ".join(cods) or f"los cargos de {nombre}"
+            tarea = {
+                "sin_evidencia": f"Buscar en las fuentes oficiales del cliente un cargo o área de {nombre} y registrarlo con su fuente y fecha de consulta.",
+                "solo_sugerida": f"Verificar {sujetos} en una fuente oficial del cliente antes de usarlos en el plan.",
+                "evidencia_parcial": f"Confirmar con una fuente oficial del cliente lo que hoy solo declara el profesional o reporta un tercero sobre {sujetos}.",
+            }[estado]
+            consultas = [q for q in (c["consulta_es"], c["consulta_en"]) if q]
+            if consultas:
+                tarea += " Consultas previstas en la matriz del D0: " + " / ".join(f"«{q}»" for q in consultas) + "."
+            vacios.append({"celda_id": c["celda_id"], "celda": nombre, "estado": estado,
+                           "motivo": motivo, "tarea_correctiva": tarea})
+    hoy = dt.date.today().isoformat()
+    return {
+        "fecha": hoy,
+        "total_celdas": len(salida),
+        "total_vacios": len(vacios),
+        "declaracion_cobertura": (f"Cobertura parcial de la matriz planificada al {hoy}: {len(vacios)} celda(s) con vacío. "
+                                  "Esta auditoría no es exhaustiva.") if vacios else FRASE_CIERRE,
+        "celdas": salida,
+        "vacios": vacios,
+    }
+
+
+@mcp.tool()
+def ver_expediente() -> dict:
+    """Ficha del caso (solo lectura): cliente, oferta, ruta, objetivo, canales oficiales
+    registrados (con su código AF-n) y las seis acciones R01 con su estado."""
+    exp = consultar("""
+        SELECT e.id, o.razon_social AS cliente, o.dominio_oficial, e.pais, e.oferta, e.ruta, e.objetivo
+          FROM expediente e JOIN organizacion o ON o.id = e.organizacion_id ORDER BY e.id LIMIT 1""")
+    if not exp:
+        return {"error": "No hay expediente registrado."}
+    canales = consultar("""
+        SELECT CONCAT('AF-', a.id) AS codigo, a.valor AS canal, a.estado_evidencia, a.estado_vigencia,
+               f.codigo AS fuente_codigo, f.url AS fuente_url, f.es_simulada AS fuente_simulada
+          FROM afirmacion a JOIN fuente f ON f.id = a.fuente_id
+         WHERE a.atributo LIKE 'canal%%' AND a.es_historico = 0 ORDER BY a.id""")
+    plan = consultar("SELECT id FROM plan_r01 WHERE estado = 'aceptado' ORDER BY id DESC LIMIT 1")
+    filtro = "a.plan_id = %s" if plan else "a.plan_id IS NULL"
+    acciones = consultar(f"""
+        SELECT a.paso, a.hito, a.descripcion, a.canal, c.codigo AS cargo_codigo, a.estado
+          FROM accion a LEFT JOIN cargo c ON c.id = a.cargo_id
+         WHERE a.expediente_id = %s AND {filtro} ORDER BY a.paso""",
+                         (exp[0]["id"], plan[0]["id"]) if plan else (exp[0]["id"],))
+    for c in canales:
+        c["fuente_simulada"] = bool(c["fuente_simulada"])
+    return {
+        "expediente": exp[0],
+        "hitos_r01": ["Registro", "Categoría", "Interlocutor", "Presentación", "Evaluación", "Solicitud de cotización"],
+        "canales_oficiales": canales,
+        "acciones_r01": acciones,
+        "nota": "No existe ninguna solicitud de cotización registrada salvo que una acción esté «completado» con su fuente.",
+    }
 
 
 if __name__ == "__main__":

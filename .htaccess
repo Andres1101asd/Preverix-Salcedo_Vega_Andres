@@ -3,4 +3,4 @@
 <FilesMatch "^\.env">
     Require all denied
 </FilesMatch>
-RedirectMatch 403 ^/[^/]+/(mcp|prompts|database|pruebas|\.git|\.kiro|\.vscode)(/|$)
+RedirectMatch 403 ^/[^/]+/(mcp|prompts|database|pruebas|n8n|\.git|\.kiro|\.vscode)(/|$)

@@ -9,6 +9,10 @@ function cabecera(string $titulo, string $activa): void
         'directorio' => ['directorio.php', 'P2 · Directorio'],
         'afirmacion' => ['afirmacion.php', 'P4 · Registrar o corregir'],
         'extraer'    => ['extraer.php', 'P5 · Extraer afirmaciones'],
+        'mapa'       => ['mapa.php', 'P6 · Auditor y mapa'],
+        'agente'     => ['agente.php', 'P7 · Agente R01'],
+        'reporte'    => ['reporte.php', 'P8 · Reporte R01'],
+        'informes'   => ['informes.php', 'P9 · Informes n8n'],
     ];
     echo '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">';
     echo '<meta name="viewport" content="width=device-width, initial-scale=1">';
@@ -24,7 +28,7 @@ function cabecera(string $titulo, string $activa): void
 
 function pie(): void
 {
-    echo '</main><footer>PMV PREVERIX · Día 4 · Las personas, cargos y fuentes con código DEMO- son simulados.</footer></body></html>';
+    echo '</main><footer>PMV PREVERIX · Día 5 · Las personas, cargos y fuentes con código DEMO- son simulados.</footer></body></html>';
 }
 
 function aviso(string $tipo, string $texto): void

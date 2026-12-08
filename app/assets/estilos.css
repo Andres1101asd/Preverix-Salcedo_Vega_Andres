@@ -102,3 +102,46 @@ q { color: var(--gris); font-size: 13px; }
 .tarjeta.alerta { border-left: 4px solid #d4a017; background: #fffbeb; }
 details.tarjeta summary { cursor: pointer; }
 .fuente-cod { font-size: 11px; color: var(--gris); }
+
+/* Día 5 · P6 Auditor y mapa (colores por estado de celda del auditor) */
+table.mapa td.celda { text-align: center; vertical-align: middle; height: 92px; width: 26%; }
+table.mapa td.celda a { display: block; color: inherit; text-decoration: none; }
+table.mapa th { vertical-align: middle; }
+.celda.no_aplica { background: #f3f4f6; color: var(--gris); }
+.celda.sin_evidencia { background: #fdecec; color: #8f1715; }
+.celda.solo_sugerida { background: repeating-linear-gradient(135deg, #fff, #fff 7px, #fff4d6 7px, #fff4d6 14px); color: #8a5a00; }
+.celda.evidencia_parcial { background: #fff7e6; color: #8a5a00; }
+.celda.con_evidencia_cliente { background: #eaf7ef; color: #155f35; }
+td.celda.seleccionada { outline: 3px solid var(--azul); outline-offset: -3px; }
+.leyenda span.celda { display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 12px; margin-right: 6px; border: 1px solid var(--borde); }
+span.celda { padding: 2px 8px; border-radius: 6px; font-size: 12px; white-space: nowrap; }
+.frase-cierre { font-weight: 600; }
+button.secundario, .boton.secundario { background: #fff; color: var(--azul); border: 1px solid var(--azul); }
+button.secundario:hover, .boton.secundario:hover { background: var(--azul-suave); color: var(--azul); }
+
+/* Día 5 · P7 Agente */
+.chat { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+.msg { background: #fff; border: 1px solid var(--borde); border-radius: 10px; padding: 10px 14px; max-width: 100%; }
+.msg small { color: var(--gris); }
+.msg.usuario { align-self: flex-end; background: var(--azul-suave); border-color: #c9d6ea; max-width: 75%; }
+.msg.herramienta { background: #f9fafb; font-size: 13px; border-style: dashed; }
+.msg.herramienta summary { cursor: pointer; }
+.msg pre { max-height: 320px; overflow: auto; background: #fff; border: 1px solid var(--borde); padding: 8px; font-size: 12px; white-space: pre-wrap; }
+.msg.agente { border-left: 4px solid var(--rojo); }
+.chat-form { max-width: none; }
+.badge.pert-alta { background: var(--azul); color: #fff; }
+.badge.pert-media { background: var(--azul-suave); color: var(--azul); }
+.badge.pert-baja { background: #f3f4f6; color: var(--gris); }
+.advertencia { font-weight: 600; color: #8f1715; border-left: 4px solid var(--rojo); padding: 6px 10px; background: var(--rojo-suave); }
+.informe { white-space: normal; }
+
+/* Día 5 · P8 Reporte imprimible */
+@media print {
+  header nav, .no-imprimir, footer { display: none !important; }
+  body { background: #fff; font-size: 11px; }
+  main { padding: 0; max-width: none; }
+  table, .tarjeta { page-break-inside: avoid; }
+  .celda, .badge, .advertencia { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: inherit; text-decoration: none; }
+}
+.tarjeta > h2:first-child { margin-top: 0; }
