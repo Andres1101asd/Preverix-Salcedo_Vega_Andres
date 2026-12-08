@@ -42,7 +42,8 @@ Declaradas en [`design.md`, sección 11](../.kiro/specs/preverix-pmv/design.md) 
 | D5-06 | Código de cita `AF-n` para las afirmaciones. |
 
 ## E. Decisiones sobre n8n
-- **Instalación:** n8n local en la misma computadora que XAMPP *[confirmar: npx/escritorio o Docker]*, así que los nodos HTTP llaman a `http://localhost/preverix/app/api/...` sin ngrok. Si n8n corre en Docker, la URL es `http://host.docker.internal/preverix/app/api/...`. Si se usa n8n en la nube, se expone XAMPP con `ngrok http 80` solo durante la prueba.
+- **Instalación:** n8n en la nube (`app.n8n.cloud`). Desde la nube no se alcanza el `localhost` de XAMPP, así que se expuso Apache con **ngrok** (`ngrok http 80`, plan gratuito) solo durante la prueba. Los nodos 2 y 5 llaman a `https://<subdominio>.ngrok-free.dev/preverix/app/api/...` y envían la cabecera `ngrok-skip-browser-warning` para evitar la página de aviso de ngrok. Si el túnel se reinicia, cambia el subdominio y hay que actualizar la URL de esos dos nodos.
+- **Ejecución:** ejecución exitosa en n8n el 2026-12-08 (3:20 p. m., hora de Lima); el nodo 5 recibió `{"ok": true, "informe_id": 2, "caracteres": 736}` y el informe se ve en P9.
 - **Cinco nodos:** 1 disparador manual → 2 HTTP GET `api/auditoria.php` → 3 IF `total_vacios > 0` → 4 HTTP a la API de Gemini (resumen de cinco líneas que recibe solo el JSON del auditor, temperatura 0) → 5 HTTP POST `api/informe.php`. La rama «false» del IF va directo al nodo 5 con la frase de cierre, de modo que el caso «sin vacíos detectados» también queda registrado sin agregar un sexto nodo.
 - **Gemini por HTTP y no con el nodo nativo:** el nodo HTTP no depende de la versión de n8n y permite enviar la instrucción de sistema y el JSON del auditor como dato.
 - **Credenciales:** ambas son *Header Auth* de n8n (`x-goog-api-key` para Gemini y `X-Preverix-Token` para la app). El archivo exportado no contiene el bloque `credentials` ni ninguna clave; se revisó con `grep` antes del commit.
