@@ -109,6 +109,11 @@ class ClienteIA
         return $e;
     }
 
+    private static function postSinCurl(string $url, array $cabeceras, array $cuerpo): array
+    {
+        return _ia_post_stream($url, $cabeceras, $cuerpo);
+    }
+
     private static function groq(string $sistema, string $usuario): string
     {
         $clave = env('GROQ_API_KEY');
@@ -128,6 +133,9 @@ class ClienteIA
 
     private static function post(string $url, array $cabeceras, array $cuerpo): array
     {
+        if (!function_exists('curl_init')) {
+            return self::postSinCurl($url, $cabeceras, $cuerpo);
+        }
         $ch = curl_init($url);
         curl_setopt_array($ch, [
             CURLOPT_POST => true,
@@ -152,6 +160,25 @@ class ClienteIA
         $codigo = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
         return [$codigo, $resp];
     }
+}
+
+/** Alternativa sin la extensión cURL (algunas instalaciones de XAMPP no la cargan): usa streams HTTPS de PHP con OpenSSL. */
+function _ia_post_stream(string $url, array $cabeceras, array $cuerpo): array
+{
+    $ctx = stream_context_create([
+        'http' => ['method' => 'POST', 'header' => implode("\r\n", array_merge(['Content-Type: application/json'], $cabeceras)),
+                   'content' => json_encode($cuerpo, JSON_UNESCAPED_UNICODE), 'timeout' => 90, 'ignore_errors' => true],
+        'ssl'  => ['verify_peer' => true, 'verify_peer_name' => true],   // la verificación SSL nunca se desactiva
+    ]);
+    $resp = @file_get_contents($url, false, $ctx);
+    if ($resp === false) {
+        throw new RuntimeException('No se pudo conectar con la API (sin cURL). Revisa que la extensión openssl esté activa en php.ini.');
+    }
+    $codigo = 0;
+    foreach ($http_response_header ?? [] as $h) {
+        if (preg_match('#^HTTP/\S+\s+(\d{3})#', $h, $m)) $codigo = (int)$m[1];
+    }
+    return [$codigo, $resp];
 }
 
 class CuotaAgotada extends RuntimeException {}
