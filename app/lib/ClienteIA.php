@@ -172,7 +172,8 @@ function _ia_post_stream(string $url, array $cabeceras, array $cuerpo): array
     ]);
     $resp = @file_get_contents($url, false, $ctx);
     if ($resp === false) {
-        throw new RuntimeException('No se pudo conectar con la API (sin cURL). Revisa que la extensión openssl esté activa en php.ini.');
+        $detalle = error_get_last()['message'] ?? 'sin detalle';
+        throw new RuntimeException('No se pudo conectar con la API (sin cURL). Vuelve a intentarlo. Detalle: ' . $detalle);
     }
     $codigo = 0;
     foreach ($http_response_header ?? [] as $h) {
