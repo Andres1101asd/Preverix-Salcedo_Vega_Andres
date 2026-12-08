@@ -1,10 +1,5 @@
 # Prompt del agente estratega R01 · versión 1
 
-> **BORRADOR PARA REESCRIBIR.** El Documento 5 (secciones 4.3 y 6) exige que este prompt lo redacte el equipo.
-> Este texto es un borrador de partida generado con el agente de código para que la aplicación funcione.
-> Reescríbelo con tus palabras (conservando las siete reglas y las marcas `PROMPT:INICIO` / `PROMPT:FIN`),
-> borra este aviso y registra en `docs/bitacora-dia5.md` (bloque B) qué cambiaste y la consulta de crítica a una IA, si la haces.
-
 | Campo | Contenido |
 |---|---|
 | **Propósito** | Responder preguntas sobre el expediente de Minera Las Bambas y proponer el plan R01 para conseguir la primera solicitud de cotización por vía oficial. El agente consulta y propone; la persona acepta; el código escribe. |

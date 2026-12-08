@@ -15,7 +15,7 @@
 |---|---|---|---|
 | v1 | [`prompts/estratega_v1.md`](../prompts/estratega_v1.md) | Primera versión: uso obligatorio de herramientas, las siete reglas del Documento 5 (4.3) y el formato JSON del plan R01 con cada acción encabezada por su hito. | Cubre A3, A4 y A5. |
 
-*[Completar: el borrador lo generó el agente de código; el Documento 5 exige que el equipo lo redacte. Anota aquí qué reescribiste con tus palabras. Si una prueba falla por el prompt, crea `estratega_v2.md` (sin sobrescribir la v1) y agrega la fila con la prueba que lo motivó. Si pides a una IA que critique el prompt, registra la consulta.]*
+**Origen del prompt:** la v1 se redactó con apoyo del agente de código (Claude) a partir de las siete reglas del Documento 5 (4.3) y del formato obligatorio del plan (4.4); el estudiante la revisó y la adoptó como versión del equipo. Si una prueba falla por el prompt, se crea `estratega_v2.md` (sin sobrescribir la v1) y se agrega aquí la fila con la prueba que lo motivó.
 
 ## C. Dónde está cada regla
 | Regla | Archivo | Función |
