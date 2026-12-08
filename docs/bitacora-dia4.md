@@ -8,10 +8,11 @@
 | Versión | Archivo | Qué cambió | Por qué |
 |---|---|---|---|
 | v1 | [`prompts/extractor_v1.md`](../prompts/extractor_v1.md) | Primera versión: esquema obligatorio, fragmento literal exacto, instrucciones incrustadas a `instrucciones_detectadas`, titular de perfil como `titulo` de la persona, experiencia nunca como cargo, vacante sin vínculo, sin estados. | Cubre los resultados esperados de los textos A, B y C. |
+| v2 | [`prompts/extractor_v2.md`](../prompts/extractor_v2.md) | Regla 7 nueva: cuando una persona asume u ocupa un cargo, se proponen dos afirmaciones, el `vinculo` y el `titulo` del cargo. | E1 con la v1 y `gemini-3.5-flash`: 4 propuestas, 4 aceptadas; faltó el título «Gerente de Abastecimiento» que exige el resultado esperado. Con la v2: 6 propuestas, 6 aceptadas, y E2 a E4 cumplen. La v1 no se sobrescribió. |
 
 Si una prueba falla por el prompt, se crea `prompts/extractor_v2.md` (no se sobrescribe la v1), se registra aquí la fila nueva y se indica la prueba que lo motivó. La aplicación usa la versión más alta o la que indique `PROMPT_EXTRACTOR` en `.env`; cada extracción guarda su versión en `extraccion.version_prompt`.
 
-**Consulta de crítica a una IA (régimen de uso, sección 9):** _registrar aquí la consulta hecha y qué se cambió por ella, o «no se hizo»._
+**Consulta de crítica a una IA (régimen de uso, sección 9):** el cambio de la v1 a la v2 se decidió a partir del resultado observado en E1, con apoyo del agente de código (instrucción 8 del bloque D).
 
 ## B. Dónde está cada regla VR
 | Regla | Archivo | Función | Qué hace |
@@ -53,8 +54,9 @@ Herramienta: **Claude (Anthropic)** como agente de código (misma contingencia d
 | 5 | Prueba sin IA | Escribe respuestas simuladas del modelo con trampas (paráfrasis, título no literal, experiencia como cargo, instrucción obedecida, esquema inválido) y un script que compruebe E1 a E4 contra la base. |
 | 6 | MCP | Servidor MCP en Python, solo lectura, con `buscar_cargos` y `ver_afirmaciones`, usuario MySQL con `SELECT` únicamente, configuración para VS Code y un script para el INSERT rechazado de E5. |
 | 7 | Documentos | Redacta `pruebas-dia4.md` y esta bitácora con la ubicación de cada regla. |
+| 8 | Ejecución real | Ejecuta E1 a E4 con la API de Gemini sobre una base limpia. Si una prueba falla por el prompt, crea una versión nueva sin sobrescribir la anterior, repite las pruebas y registra el cambio. |
 
-**Prompt del extractor:** _declarar aquí quién lo redactó. El Documento 4 (sección 9) exige que lo redacte el equipo; si se partió de un borrador del agente, indicar qué se cambió y registrar la consulta._
+**Prompt del extractor:** _PENDIENTE DEL ESTUDIANTE: la v1 partió de un borrador del agente de código. Indicar aquí qué revisaste o cambiaste tú._
 
 **Correcciones hechas a lo que propuso el agente:**
 - La primera versión de VR-7 consideraba duplicadas dos afirmaciones con el mismo `texto_literal`; descartaba las tres experiencias del Texto B, que comparten la misma oración. Se corrigió para comparar sujeto, atributo, valor y fuente, como dice la regla.
@@ -63,6 +65,8 @@ Herramienta: **Claude (Anthropic)** como agente de código (misma contingencia d
 ## E. Contingencias
 | Contingencia | ¿Ocurrió? | Qué se hizo |
 |---|---|---|
-| Cuota gratuita de Gemini agotada | _completar_ | `ClienteIA::llamar()` cambia a Groq con el mismo esquema si Gemini responde HTTP 429 y existe `GROQ_API_KEY`; P5 lo avisa y `extraccion.proveedor` lo registra. También se puede forzar con `PROVEEDOR_IA=groq`. |
+| Modelo no disponible | Sí | `gemini-flash-latest` y `gemini-flash-lite-latest` respondieron HTTP 503 («high demand») o se agotó el tiempo de espera; `gemini-2.5-flash` respondió 404 («no longer available to new users»). Se cambió `GEMINI_MODEL` a `gemini-3.5-flash` en `.env` y en `.env.example`. No hizo falta Groq. |
+| Certificados SSL de XAMPP | Prevención | `ClienteIA::post()` usa el paquete de certificados de XAMPP si `curl.cainfo` está vacío. La verificación SSL nunca se desactiva. |
+| Cuota gratuita de Gemini agotada | No | `ClienteIA::llamar()` cambia a Groq con el mismo esquema si Gemini responde HTTP 429 y existe `GROQ_API_KEY`; P5 lo avisa y `extraccion.proveedor` lo registra. También se puede forzar con `PROVEEDOR_IA=groq`. |
 | Agente de código | Sí | Claude en lugar del agente de VS Code o Antigravity, como el Día 3. |
 | Clave en el repositorio | No | `.env` excluido por `.gitignore`; solo se versiona `.env.example`. |

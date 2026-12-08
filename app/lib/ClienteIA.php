@@ -54,7 +54,7 @@ class ClienteIA
             return ['groq', env('GROQ_MODEL', 'openai/gpt-oss-20b'), self::groq($sistema, $usuario), null];
         }
         try {
-            return ['gemini', env('GEMINI_MODEL', 'gemini-flash-latest'), self::gemini($sistema, $usuario), null];
+            return ['gemini', env('GEMINI_MODEL', 'gemini-3.5-flash'), self::gemini($sistema, $usuario), null];
         } catch (CuotaAgotada $e) {
             if (!env('GROQ_API_KEY')) throw $e;
             return ['groq', env('GROQ_MODEL', 'openai/gpt-oss-20b'), self::groq($sistema, $usuario),
@@ -66,7 +66,7 @@ class ClienteIA
     {
         $clave = env('GEMINI_API_KEY');
         if (!$clave) throw new RuntimeException('Falta GEMINI_API_KEY en .env (copia .env.example como .env).');
-        $modelo = env('GEMINI_MODEL', 'gemini-flash-latest');
+        $modelo = env('GEMINI_MODEL', 'gemini-3.5-flash');
         $url = 'https://generativelanguage.googleapis.com/v1beta/models/' . rawurlencode($modelo) . ':generateContent';
         $cuerpo = [
             'systemInstruction' => ['parts' => [['text' => $sistema]]],

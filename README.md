@@ -24,7 +24,7 @@ Un agente estratega, con acceso de solo lectura vía MCP y orquestado con n8n, p
 | 1 | Entender y delimitar | ✅ Completado | [D0 corregido](docs/D0.pdf) |
 | 2 | Especificar y diseñar | ✅ Completado | [Steering](.kiro/steering/) · [Requisitos](.kiro/specs/preverix-pmv/requirements.md) · [Diseño](.kiro/specs/preverix-pmv/design.md) · [Tareas](.kiro/specs/preverix-pmv/tasks.md) · [ADR](docs/adr/) · [Validación](docs/validacion.md) |
 | 3 | Base de evidencias y aplicación núcleo | ✅ Completado | [Esquema](database/schema.sql) · [Datos semilla](database/seed.sql) · [Aplicación](app/) · [Bitácora](docs/bitacora-dia3.md) |
-| 4 | Motor de IA | ✅ Completado | [Prompt](prompts/extractor_v1.md) · [Extractor](app/extraer.php) · [Verificador](app/lib/Verificador.php) · [Servidor MCP](mcp/) · [Pruebas](docs/pruebas-dia4.md) · [Bitácora](docs/bitacora-dia4.md) |
+| 4 | Motor de IA | ✅ Completado | [Prompts v1 y v2](prompts/) · [Extractor](app/extraer.php) · [Verificador](app/lib/Verificador.php) · [Servidor MCP](mcp/) · [Pruebas](docs/pruebas-dia4.md) · [Bitácora](docs/bitacora-dia4.md) |
 | 5 | Agentes y orquestación | ⏳ Próximo | Auditor de vacíos y agente estratega R01 con n8n |
 | 6 | Calidad, seguridad y demostración | ⏳ Pendiente | Pruebas, seguridad y acta de aceptación |
 
@@ -76,7 +76,7 @@ preverix-equipoN/
 ├─ database/                 schema.sql · seed.sql · migracion-dia4.sql · fuentes-dia4.sql · usuario-mcp.sql
 ├─ app/                      aplicación PHP (P1 a P5) · config.example.php
 │  └─ lib/                   Verificador.php (VR-1 a VR-8) · ClienteIA.php · Extractor.php · Ingesta.php
-├─ prompts/                  extractor_v1.md (y versiones siguientes)
+├─ prompts/                  extractor_v1.md · extractor_v2.md
 ├─ mcp/                      servidor.py · README.md · probar_escritura.py
 ├─ pruebas/                  textos A, B y C · prueba del verificador sin IA
 └─ docs/
