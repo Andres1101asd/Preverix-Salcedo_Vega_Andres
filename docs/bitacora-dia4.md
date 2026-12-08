@@ -67,6 +67,7 @@ Herramienta: **Claude (Anthropic)** como agente de código (misma contingencia d
 |---|---|---|
 | Modelo no disponible | Sí | `gemini-flash-latest` y `gemini-flash-lite-latest` respondieron HTTP 503 («high demand») o se agotó el tiempo de espera; `gemini-2.5-flash` respondió 404 («no longer available to new users»). Se cambió `GEMINI_MODEL` a `gemini-3.5-flash` en `.env` y en `.env.example`. No hizo falta Groq. |
 | Certificados SSL de XAMPP | Prevención | `ClienteIA::post()` usa el paquete de certificados de XAMPP si `curl.cainfo` está vacío. La verificación SSL nunca se desactiva. |
+| Extensión cURL no cargada en XAMPP | Sí | `ClienteIA::post()` usa la conexión HTTPS de PHP con OpenSSL (`_ia_post_stream()`) cuando `curl_init` no existe; la verificación SSL sigue activa. |
 | Cuota gratuita de Gemini agotada | No | `ClienteIA::llamar()` cambia a Groq con el mismo esquema si Gemini responde HTTP 429 y existe `GROQ_API_KEY`; P5 lo avisa y `extraccion.proveedor` lo registra. También se puede forzar con `PROVEEDOR_IA=groq`. |
 | Agente de código | Sí | Claude en lugar del agente de VS Code o Antigravity, como el Día 3. |
 | Clave en el repositorio | No | `.env` excluido por `.gitignore`; solo se versiona `.env.example`. |
