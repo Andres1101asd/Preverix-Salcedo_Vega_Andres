@@ -50,6 +50,22 @@ Declaradas en [`design.md`, sección 11](../.kiro/specs/preverix-pmv/design.md) 
 - **Seguridad del endpoint:** `informe.php` exige el token porque con ngrok quedaría público; no recorta en silencio: si el texto supera 1000 caracteres responde 422 (el nodo 5 ya recorta a 1000 antes de enviar).
 - **Fuera de alcance:** el flujo no envía correos ni mensajes; solo audita y guarda.
 
-## F. Prompts usados con el agente de código
-1. «Construye el Día 5 del reto PREVERIX según el Documento 5, ruta A, sobre el repositorio del Día 4: auditor de vacíos en código, mapa 3×3, herramientas `ver_vacios` y `ver_expediente` (también en `mcp/servidor.py`), panel del agente, plan R01 validado en código con botón Aceptar, Reporte R01 imprimible, endpoints `api/auditoria.php` e `api/informe.php`, flujo n8n exportado sin credenciales, plantillas de pruebas y bitácora.»
-2. *[Completar con las instrucciones que diste después, por ejemplo para ajustar el prompt o corregir una prueba.]*
+## F. Participación y prompts usados con el agente de código
+Trabajo individual con un agente de código (Claude) como asistente. Quién hizo qué:
+
+| Paso | Estudiante | Agente de código |
+|---|---|---|
+| Ruta | Eligió la ruta A después de comparar A y B (la llamada a Gemini del Día 4 ya funcionaba). | Explicó las dos rutas y recomendó la A. |
+| Código del día | Revisó y fusionó el PR 3 en `main`. | Programó el auditor, el mapa, el agente, el validador del plan, el reporte, los endpoints, la migración y las herramientas MCP; los probó en una base local (16/16 pruebas en código). |
+| Base de datos | Importó `migracion-dia5.sql` en phpMyAdmin y agregó `INFORME_TOKEN` a su `.env`. | Escribió la migración y la plantilla `.env.example`. |
+| Instalación local | Indicó que su XAMPP está en `C:\xampp2\htdocs\preverix`. | Copió allí los archivos del Día 5 (la carpeta no es un clon de git), después de comprobar que no tenían cambios locales. |
+| n8n | Decidió usar su n8n en la nube, creó la cuenta de ngrok, levantó `ngrok http 80`, inició sesión en n8n, pegó la clave de Gemini y el token en las credenciales y ejecutó el flujo. | Importó el flujo de 5 nodos con las URL de ngrok, creó las dos credenciales vacías y las conectó a sus nodos; comprobó la ejecución (estado *success*, informe #2). |
+| Prompt del agente | Pidió la versión final y la adoptó como la del equipo. | Redactó `estratega_v1.md` con las siete reglas. |
+| Pruebas A1 a A5 y video | Ejecuta las pruebas, graba el video y exporta `reporte-r01.pdf`. | Preparó el guion de A1 a A5 y completa `pruebas-dia5.md` con lo que queda registrado en la base (plan aceptado, acciones, informes) y en la transcripción. |
+
+Instrucciones dadas al agente de código (resumidas):
+1. «Avanza con el Día 5 por la ruta A y avísame qué se hizo; dejo abierto mi n8n.»
+2. «¿Puedes entrar a n8n y armar todo con el JSON? ¿Qué es fusionar el PR?» → se usó el navegador de la aplicación: el estudiante inició sesión y el agente importó el flujo.
+3. «Mi n8n es andressalcedo.app.n8n.cloud» y la dirección de ngrok → el agente ajustó las URL de los nodos 2 y 5.
+4. «Fusiónalo y haz los pasos de credenciales y ejecución; mi carpeta es C:\xampp2\htdocs\preverix» → el agente copió los archivos y preparó las credenciales; el estudiante pegó los valores y ejecutó.
+5. «Redacta la versión final del prompt» y «prepara el guion final de A1 a A5».
