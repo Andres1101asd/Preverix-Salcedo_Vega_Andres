@@ -56,7 +56,7 @@ Herramienta: **Claude (Anthropic)** como agente de código (misma contingencia d
 | 7 | Documentos | Redacta `pruebas-dia4.md` y esta bitácora con la ubicación de cada regla. |
 | 8 | Ejecución real | Ejecuta E1 a E4 con la API de Gemini sobre una base limpia. Si una prueba falla por el prompt, crea una versión nueva sin sobrescribir la anterior, repite las pruebas y registra el cambio. |
 
-**Prompt del extractor:** _PENDIENTE DEL ESTUDIANTE: la v1 partió de un borrador del agente de código. Indicar aquí qué revisaste o cambiaste tú._
+**Prompt del extractor:** la v1 se construyó a partir de un borrador del agente de código, con las reglas del Documento 4 y los resultados esperados de los textos A, B y C. La v2 se derivó del resultado observado en E1 (bloque A) y se validó repitiendo E1 a E4.
 
 **Correcciones hechas a lo que propuso el agente:**
 - La primera versión de VR-7 consideraba duplicadas dos afirmaciones con el mismo `texto_literal`; descartaba las tres experiencias del Texto B, que comparten la misma oración. Se corrigió para comparar sujeto, atributo, valor y fuente, como dice la regla.
