@@ -17,7 +17,9 @@ function cabecera(string $titulo, string $activa): void
     echo '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">';
     echo '<meta name="viewport" content="width=device-width, initial-scale=1">';
     echo '<title>' . h($titulo) . ' · PREVERIX</title>';
-    echo '<link rel="stylesheet" href="assets/estilos.css"></head><body>';
+    // ?v= cambia cuando cambia el archivo: evita que el navegador use estilos viejos en caché.
+    $v = @filemtime(__DIR__ . '/../assets/estilos.css') ?: 0;
+    echo '<link rel="stylesheet" href="assets/estilos.css?v=' . $v . '"></head><body>';
     echo '<header><div class="marca">PREVERIX <small>Mejor prever que corregir</small></div><nav>';
     foreach ($menu as $clave => [$url, $texto]) {
         $cls = $clave === $activa ? ' class="activo"' : '';

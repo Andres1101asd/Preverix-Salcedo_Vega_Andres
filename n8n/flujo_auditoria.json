@@ -14,13 +14,22 @@
     },
     {
       "parameters": {
-        "url": "http://localhost/preverix/app/api/auditoria.php",
+        "url": "https://liable-synopses-tidings.ngrok-free.dev/preverix/app/api/auditoria.php",
         "options": {
           "response": {
             "response": {
               "responseFormat": "json"
             }
           }
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "ngrok-skip-browser-warning",
+              "value": "1"
+            }
+          ]
         }
       },
       "id": "0b6d2f4e-1a1e-4c55-9a0b-000000000002",
@@ -88,13 +97,22 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "http://localhost/preverix/app/api/informe.php",
+        "url": "https://liable-synopses-tidings.ngrok-free.dev/preverix/app/api/informe.php",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ resumen: ($json.candidates ? $json.candidates[0].content.parts.filter(p => !p.thought).map(p => p.text || '').join('') : 'Sin vacíos detectados en las fuentes registradas; esto no prueba que no existan otros cargos').trim().slice(0, 1000), total_vacios: $('Auditoría (HTTP)').item.json.total_vacios }) }}",
-        "options": {}
+        "options": {},
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "ngrok-skip-browser-warning",
+              "value": "1"
+            }
+          ]
+        }
       },
       "id": "0b6d2f4e-1a1e-4c55-9a0b-000000000005",
       "name": "Guardar informe (HTTP)",
