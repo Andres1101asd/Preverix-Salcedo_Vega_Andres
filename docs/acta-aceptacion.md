@@ -51,12 +51,21 @@ Criterio: un «cumple» lleva su evidencia enlazada. Lo que no se puede demostra
 | F4 · Dirección pública en incógnito | Carga con los datos DEMO en InfinityFree | Video, 0:00 – 0:30; [`despliegue.md`](despliegue.md) |
 | F5 · Recorrido completo | Ficha → extracción → auditor y mapa → plan R01 → reporte PDF en una sola pasada | Video, 0:30 – 2:30 |
 
+### Evidencia nueva · Examen final EXF-0197 (2026-12-10)
+| Cambio | Evidencia |
+|---|---|
+| VR-9: descarte de correo o celular en el valor o el texto literal (O5 de la fuente DEMO-F-EXF-0197) | `app/lib/Verificador.php` (`vr9ContactoEnTexto()`), `database/migracion-examen.sql`, `tests/VerificadorTest.php` (`test_vr9_EXF_0197_…`). Suite: OK (37 tests, 95 assertions) en el entorno del agente; en XAMPP: ver video del examen (P2.c). |
+| Gobernanza 1.1: riesgos de acceso sin autenticación y de contacto personal en la fuente | [`gobernanza.md`](gobernanza.md), sección D |
+| Hallazgo: el vínculo de O2 («hasta 2024») se guarda sin `fecha_fin` | [`examen-final/respuestas.md`](examen-final/respuestas.md), 1.c. Queda como pendiente 6 de la versión 2. |
+| Auditoría forense (PHPUnit, claves, permisos, dirección pública) | [`examen-final/respuestas.md`](examen-final/respuestas.md), 4.a |
+
 ### Pendientes para una versión 2
 1. Pantalla de seguimiento para cambiar el estado de las acciones del plan (R-22).
 2. Comprobar en código la independencia de las fuentes (dominio raíz distinto) antes de aceptar `corroborado_independiente` (R-04).
 3. Detectar conflictos entre afirmaciones del mismo sujeto y atributo y marcarlos `pendiente_conflicto` de forma automática (R-05).
 4. Inicio de sesión y roles: hoy cualquiera con la dirección puede registrar afirmaciones.
 5. Reemplazar los patrones del detector de instrucciones por una lista mantenida y probada con más ataques.
+6. Guardar la fecha de fin de un vínculo cuando la fuente la indica («hasta 2024»), en el esquema del extractor y en `Ingesta::buscarOCrearVinculo()`.
 
 ### Lecciones aprendidas
 *Redactadas con apoyo del agente de código a partir de lo ocurrido en el reto (ver `bitacora-dia6.md`, bloque E).*

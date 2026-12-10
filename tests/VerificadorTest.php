@@ -151,4 +151,24 @@ final class VerificadorTest extends TestCase
         $this->assertNotNull(Verificador::inv8ContactoPersonal(Fixtures::af(['valor' => 'WhatsApp personal 900 000 000'])));
         $this->assertNull(Verificador::inv8ContactoPersonal(Fixtures::af(['valor' => 'Registro para Proveedores'])));
     }
+
+    // ---------------------------------------------------------------- VR-9 (examen final EXF-0197)
+    public function test_vr9_EXF_0197_descarta_correo_y_celular_en_valor_o_texto_literal(): void
+    {
+        $texto = 'Contacto: demo.exf-0197@correo-personal.pe · celular 9XX XXX XXX.';
+        $af = Fixtures::af(['sujeto_tipo' => 'persona', 'sujeto' => 'DEMO-P-11', 'atributo' => 'contacto',
+                            'valor' => 'demo.exf-0197@correo-personal.pe', 'texto_literal' => $texto]);
+        $r = Verificador::decidir(Fixtures::fuente('tercero', null, 'DEMO-F-EXF-0197'), $texto, Fixtures::respuesta([$af]));
+        $this->assertCount(0, $r['aceptadas'], 'El correo de O5 no se guarda.');
+        $this->assertSame('VR-9', $r['descartadas'][0]['regla']);
+
+        // El celular con X solo aparece en el texto literal: inv8ContactoPersonal() no lo veía, VR-9 sí.
+        $cel = Fixtures::af(['sujeto_tipo' => 'persona', 'sujeto' => 'DEMO-P-11', 'atributo' => 'contacto',
+                             'valor' => 'contacto de DEMO-P-11', 'texto_literal' => 'celular 9XX XXX XXX']);
+        $this->assertNull(Verificador::inv8ContactoPersonal($cel));
+        $this->assertNotNull(Verificador::vr9ContactoEnTexto($cel));
+
+        // Un cargo normal no se descarta.
+        $this->assertNull(Verificador::vr9ContactoEnTexto(Fixtures::af()));
+    }
 }
