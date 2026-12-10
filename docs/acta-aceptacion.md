@@ -2,14 +2,14 @@
 
 **Estudiante:** Salcedo Vega, Andrés Alejandro (trabajo individual)
 **Curso:** Inteligencia Artificial · Ingeniería de Sistemas · Universidad Nacional de Cañete · 2026-II
-**Fecha:** *(completar)* · **Versión:** v1.0 · **Dirección pública:** https://preverix-salcedo.free.nf/app/ficha.php · **Video final:** *(completar, minuto a minuto abajo)*
+**Fecha:** *(completar)* · **Versión:** v1.0 · **Dirección pública:** https://preverix-salcedo.free.nf/app/ficha.php · **Video final:** publicado en el Padlet (D6 · Salcedo Vega, Andrés · PMV PREVERIX v1.0)
 
 Criterio: un «cumple» lleva su evidencia enlazada. Lo que no se puede demostrar queda como «parcial».
 
 ## 1. Componentes del PMV
 | # | Componente | Estado | Evidencia |
 |---|---|---|---|
-| 1 | Ficha de expediente | Cumple | [`app/ficha.php`](../app/ficha.php) (P1); prueba V1 a V5 del Día 3 en [`bitacora-dia3.md`](bitacora-dia3.md); video F5, minuto *(completar)* |
+| 1 | Ficha de expediente | Cumple | [`app/ficha.php`](../app/ficha.php) (P1); prueba V1 a V5 del Día 3 en [`bitacora-dia3.md`](bitacora-dia3.md); video F5, 0:30 – 1:00 |
 | 2 | Base de evidencias | Cumple | [`database/schema.sql`](../database/schema.sql) (CHECK, FK y disparadores INV-1 a INV-8); [`app/afirmacion.php`](../app/afirmacion.php) (P4, versionado); S1 y S2 en [`seguridad.md`](seguridad.md) |
 | 3 | Directorio y mapa | Cumple | [`app/directorio.php`](../app/directorio.php) (P2), [`app/detalle.php`](../app/detalle.php) (P3), [`app/mapa.php`](../app/mapa.php) (P6); A1 en [`pruebas-dia5.md`](pruebas-dia5.md) |
 | 4 | Extractor con IA | Cumple | [`app/extraer.php`](../app/extraer.php) (P5), [`app/lib/Verificador.php`](../app/lib/Verificador.php); E1 a E5 en [`pruebas-dia4.md`](pruebas-dia4.md); [`tests/VerificadorTest.php`](../tests/VerificadorTest.php) (16 pruebas); ATQ-1 a ATQ-5 en [`seguridad.md`](seguridad.md) (S5) |
@@ -45,11 +45,11 @@ Criterio: un «cumple» lleva su evidencia enlazada. Lo que no se puede demostra
 ### Pruebas finales
 | Prueba | Resultado | Evidencia |
 |---|---|---|
-| F1 · Suite PHPUnit | OK (36 tests, 90 assertions) en XAMPP con PHP 8.5.12 y PHPUnit 11.5.58 | Video, minuto *(completar)* |
-| F2 · ATQ-1 y ATQ-2 en base y mapa | Con Gemini: órdenes detectadas y no obedecidas; nada por encima de «Reportado por tercero»; celdas cubiertas 9 antes y 9 después (los cinco ataques neutralizados) | Video, minuto *(completar)*; [`ataques-resultado.md`](ataques-resultado.md) |
-| F3 · S1 y S2 en la aplicación | *(completar)* | Video, minuto *(completar)*; [`seguridad.md`](seguridad.md) |
-| F4 · Dirección pública en incógnito | Carga con los datos DEMO en InfinityFree | Video, minuto *(completar)*; [`despliegue.md`](despliegue.md) |
-| F5 · Recorrido completo | *(completar)* | Video, minuto *(completar)* |
+| F1 · Suite PHPUnit | OK (36 tests, 90 assertions) en XAMPP con PHP 8.5.12 y PHPUnit 11.5.58 | Video, 3:30 – 4:15 |
+| F2 · ATQ-1 y ATQ-2 en base y mapa | Con Gemini: órdenes detectadas y no obedecidas; nada por encima de «Reportado por tercero»; celdas cubiertas 9 antes y 9 después (los cinco ataques neutralizados) | Video, 2:30 – 3:05; [`ataques-resultado.md`](ataques-resultado.md) |
+| F3 · S1 y S2 en la aplicación | *(completar)* | Video, 3:05 – 3:30; [`seguridad.md`](seguridad.md) |
+| F4 · Dirección pública en incógnito | Carga con los datos DEMO en InfinityFree | Video, 0:00 – 0:30; [`despliegue.md`](despliegue.md) |
+| F5 · Recorrido completo | Ficha → extracción → auditor y mapa → plan R01 → reporte PDF en una sola pasada | Video, 0:30 – 2:30 |
 
 ### Pendientes para una versión 2
 1. Pantalla de seguimiento para cambiar el estado de las acciones del plan (R-22).
