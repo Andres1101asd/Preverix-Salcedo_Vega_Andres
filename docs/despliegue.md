@@ -21,7 +21,7 @@
 ## Pasos · Opción 1 (hosting gratuito con PHP y MySQL)
 1. Crear la cuenta y el sitio en el panel del hosting. Anotar el subdominio.
 2. Panel → **MySQL Databases** → crear la base. El panel muestra nombre de base, usuario, contraseña y servidor (*host*): copiarlos.
-3. phpMyAdmin del hosting → seleccionar esa base → **Importar** → `database/despliegue.sql` (un solo archivo; no trae `CREATE DATABASE` ni `USE`, así funciona con el nombre que puso el hosting). Se genera con `php database/armar-despliegue.php`.
+3. phpMyAdmin del hosting → seleccionar esa base → **Importar** → `database/despliegue.sql` (un solo archivo; no trae `CREATE DATABASE` ni `USE`, así funciona con el nombre que puso el hosting). Se genera con `php database/armar-despliegue.php`. Si el hosting rechaza `CREATE TRIGGER`, importar en su lugar `database/despliegue-sin-disparadores.sql` y declararlo aquí: INV-6 queda solo en la aplicación y en los permisos del usuario.
 4. Subir por el administrador de archivos o FTP a `htdocs/` las carpetas `app/`, `prompts/` y el archivo `.htaccess`. No subir `.git/`, `tests/`, `mcp/` ni `n8n/`.
 5. En el servidor, crear `app/config.php` (copia de `config.example.php`) con los datos del paso 2 y `'entorno' => 'produccion'`. Con `produccion`, la app se niega a conectarse como root.
 6. En el servidor, crear `.env` en la raíz con `GEMINI_API_KEY`, `MCP_DB_HOST`, `MCP_DB_NAME`, `MCP_DB_USER` y `MCP_DB_PASS`.
