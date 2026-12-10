@@ -1,5 +1,23 @@
+SET FOREIGN_KEY_CHECKS=0;
+
+DROP TABLE IF EXISTS `organizacion`;
+DROP TABLE IF EXISTS `alias_organizacion`;
+DROP TABLE IF EXISTS `fuente`;
+DROP TABLE IF EXISTS `expediente`;
+DROP TABLE IF EXISTS `celda_matriz`;
+DROP TABLE IF EXISTS `cargo`;
+DROP TABLE IF EXISTS `persona`;
+DROP TABLE IF EXISTS `vinculo`;
+DROP TABLE IF EXISTS `afirmacion`;
+DROP TABLE IF EXISTS `accion`;
+DROP TABLE IF EXISTS `registro_rechazo`;
+DROP TABLE IF EXISTS `extraccion`;
+DROP TABLE IF EXISTS `descarte`;
+DROP TABLE IF EXISTS `plan_r01`;
+DROP TABLE IF EXISTS `informe`;
+SET FOREIGN_KEY_CHECKS=1;
 -- =====================================================================
--- PREVERIX · Base DEMO para el despliegue SIN DISPARADORES (solo si el hosting rechaza CREATE TRIGGER) (generado por database/armar-despliegue.php)
+-- PREVERIX · Base DEMO para el despliegue (generado por database/armar-despliegue.php)
 -- Importar en phpMyAdmin DENTRO de la base que creó el hosting. No contiene claves.
 -- Orden: schema, seed, migracion-dia4, fuentes-dia4, migracion-dia5, migracion-dia6, fuentes-dia6
 -- =====================================================================

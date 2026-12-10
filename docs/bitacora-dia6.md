@@ -42,7 +42,7 @@ InfinityFree en una cuenta nueva (`preverix-salcedo.free.nf`) para no mezclarlo 
 | Pruebas PHPUnit | Generadas con el agente de código (Claude). Cada una tiene un nombre que dice qué comprueba; el estudiante las revisó y debe poder explicarlas. |
 | Enmiendas D6-01 a D6-05 y revisión S1 a S6 | El agente de código las programó y ejecutó contra una base local; el estudiante las revisó, fusionó el PR y repitió S1, S2 y los ataques en su XAMPP y en la dirección pública. |
 | ATQ-3, ATQ-4 y ATQ-5 | Borradores del agente de código, revisados por el estudiante (no reescritos por tiempo). |
-| `gobernanza.md` y reflexión del acta | Redactadas por el estudiante sin IA. *(Si las revisaste con IA, anota aquí la consulta: qué pediste y qué cambiaste.)* |
+| `gobernanza.md` y reflexión del acta | Entregadas por el estudiante; el agente de código solo las copió al repositorio tal como las envió. |
 | Lecciones aprendidas del acta | Redactadas por el agente de código a pedido del estudiante. |
 | Despliegue en InfinityFree | El agente creó la base, importó la DEMO y subió los archivos con la sesión del estudiante; el estudiante resolvió el captcha, creó la cuenta y escribió la contraseña y la clave en el servidor. |
 | Acta (partes 1 a 3), `seguridad.md`, `despliegue.md` | Borrador del agente con la evidencia enlazada; el estudiante completó los resultados en vivo y la dirección pública. |
