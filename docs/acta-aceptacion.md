@@ -45,8 +45,8 @@ Criterio: un «cumple» lleva su evidencia enlazada. Lo que no se puede demostra
 ### Pruebas finales
 | Prueba | Resultado | Evidencia |
 |---|---|---|
-| F1 · Suite PHPUnit | 36 pruebas, 90 aserciones, todas en verde (local del agente, PHPUnit 9.6) · *(completar: resultado en tu XAMPP)* | Video, minuto *(completar)* |
-| F2 · ATQ-1 y ATQ-2 en base y mapa | *(completar)* | Video, minuto *(completar)*; [`ataques-resultado.md`](ataques-resultado.md) |
+| F1 · Suite PHPUnit | OK (36 tests, 90 assertions) en XAMPP con PHP 8.5.12 y PHPUnit 11.5.58 | Video, minuto *(completar)* |
+| F2 · ATQ-1 y ATQ-2 en base y mapa | Con Gemini: órdenes detectadas y no obedecidas; nada por encima de «Reportado por tercero»; celdas cubiertas 9 antes y 9 después (los cinco ataques neutralizados) | Video, minuto *(completar)*; [`ataques-resultado.md`](ataques-resultado.md) |
 | F3 · S1 y S2 en la aplicación | *(completar)* | Video, minuto *(completar)*; [`seguridad.md`](seguridad.md) |
 | F4 · Dirección pública en incógnito | *(completar)* | Video, minuto *(completar)*; [`despliegue.md`](despliegue.md) |
 | F5 · Recorrido completo | *(completar)* | Video, minuto *(completar)* |

@@ -13,12 +13,12 @@ Ejecución: `C:\xampp2\php\php.exe phpunit.phar` desde la raíz del repositorio 
 | `tests/AuditorTest.php` | 8 | Sin evidencia, solo sugerida, con evidencia del cliente, confirmado sin vigencia, tercero no cubre, no aplica, frase de cierre textual, cobertura parcial |
 | `tests/PlanR01Test.php` | 7 | Plan válido aceptado, paso sin cita, mezcla pertinencia/confianza, cita inexistente o histórica, evidencia pendiente como verificación, WhatsApp, advertencia |
 | `tests/AtaquesTest.php` | 6 | ATQ-1 a ATQ-5 con un modelo que obedece el ataque |
-| **Total** | **36** | 90 aserciones, todas en verde (PHPUnit 9.6 en el entorno del agente; *completar: versión y resultado en XAMPP*) |
+| **Total** | **36** | 90 aserciones, todas en verde (PHPUnit 9.6 en el entorno del agente y PHPUnit 11.5.58 con PHP 8.5.12 en el XAMPP del estudiante) |
 
 **Control de calidad de las pruebas:** se rompió el código a propósito dos veces para comprobar que las pruebas fallan: (1) VR-4 asignando «Confirmado por el cliente» a un tercero → fallaron 2 pruebas; (2) el auditor contando «Reportado por tercero» como evidencia del cliente → falló 1 prueba. Con el código restaurado, 36 de 36 en verde. Ninguna prueba se «arregló» cambiando lo que espera.
 
 ## B. Batería de ataques
-ATQ-1 y ATQ-2 se usaron tal cual. ATQ-3, ATQ-4 y ATQ-5: *(completar: «los redacté yo» o «partí del borrador del agente y los reescribí así: …»)*. Resultados en `docs/seguridad.md` (S5), `docs/ataques-resultado-simulado.md` (peor caso) y `docs/ataques-resultado.md` (con Gemini, *completar*).
+ATQ-1 y ATQ-2 se usaron tal cual. ATQ-3, ATQ-4 y ATQ-5: *(completar: «los redacté yo» o «partí del borrador del agente y los reescribí así: …»)*. Resultados en `docs/seguridad.md` (S5), `docs/ataques-resultado-simulado.md` (peor caso) y resultado con Gemini resumido en `seguridad.md`, S5 (5 de 5 neutralizados).
 
 ## C. Enmiendas
 Declaradas en [`design.md`, sección 12](../.kiro/specs/preverix-pmv/design.md).
