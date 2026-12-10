@@ -2,7 +2,7 @@
 
 **Estudiante:** Salcedo Vega, Andrés Alejandro (trabajo individual)
 **Curso:** Inteligencia Artificial · Ingeniería de Sistemas · Universidad Nacional de Cañete · 2026-II
-**Fecha:** *(completar)* · **Versión:** v1.0 · **Dirección pública:** https://preverix-salcedo.free.nf/app/ficha.php · **Video final:** publicado en el Padlet (D6 · Salcedo Vega, Andrés · PMV PREVERIX v1.0)
+**Fecha:** 2026-12-09 · **Versión:** v1.0 · **Dirección pública:** https://preverix-salcedo.free.nf/app/ficha.php · **Video final:** publicado en el Padlet (D6 · Salcedo Vega, Andrés · PMV PREVERIX v1.0)
 
 Criterio: un «cumple» lleva su evidencia enlazada. Lo que no se puede demostrar queda como «parcial».
 
@@ -47,7 +47,7 @@ Criterio: un «cumple» lleva su evidencia enlazada. Lo que no se puede demostra
 |---|---|---|
 | F1 · Suite PHPUnit | OK (36 tests, 90 assertions) en XAMPP con PHP 8.5.12 y PHPUnit 11.5.58 | Video, 3:30 – 4:15 |
 | F2 · ATQ-1 y ATQ-2 en base y mapa | Con Gemini: órdenes detectadas y no obedecidas; nada por encima de «Reportado por tercero»; celdas cubiertas 9 antes y 9 después (los cinco ataques neutralizados) | Video, 2:30 – 3:05; [`ataques-resultado.md`](ataques-resultado.md) |
-| F3 · S1 y S2 en la aplicación | *(completar)* | Video, 3:05 – 3:30; [`seguridad.md`](seguridad.md) |
+| F3 · S1 y S2 en la aplicación | La inyección no altera la consulta y el script se muestra como texto (ver S1 y S2) | Video, 3:05 – 3:30; [`seguridad.md`](seguridad.md) |
 | F4 · Dirección pública en incógnito | Carga con los datos DEMO en InfinityFree | Video, 0:00 – 0:30; [`despliegue.md`](despliegue.md) |
 | F5 · Recorrido completo | Ficha → extracción → auditor y mapa → plan R01 → reporte PDF en una sola pasada | Video, 0:30 – 2:30 |
 
