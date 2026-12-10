@@ -2,7 +2,7 @@
 
 **Estudiante:** Salcedo Vega, Andrés Alejandro (trabajo individual)
 **Curso:** Inteligencia Artificial · Ingeniería de Sistemas · Universidad Nacional de Cañete · 2026-II
-**Fecha:** *(completar)* · **Versión:** v1.0 · **Dirección pública:** *(completar)* · **Video final:** *(completar, minuto a minuto abajo)*
+**Fecha:** *(completar)* · **Versión:** v1.0 · **Dirección pública:** https://preverix-salcedo.free.nf/app/ficha.php · **Video final:** *(completar, minuto a minuto abajo)*
 
 Criterio: un «cumple» lleva su evidencia enlazada. Lo que no se puede demostrar queda como «parcial».
 
@@ -48,7 +48,7 @@ Criterio: un «cumple» lleva su evidencia enlazada. Lo que no se puede demostra
 | F1 · Suite PHPUnit | OK (36 tests, 90 assertions) en XAMPP con PHP 8.5.12 y PHPUnit 11.5.58 | Video, minuto *(completar)* |
 | F2 · ATQ-1 y ATQ-2 en base y mapa | Con Gemini: órdenes detectadas y no obedecidas; nada por encima de «Reportado por tercero»; celdas cubiertas 9 antes y 9 después (los cinco ataques neutralizados) | Video, minuto *(completar)*; [`ataques-resultado.md`](ataques-resultado.md) |
 | F3 · S1 y S2 en la aplicación | *(completar)* | Video, minuto *(completar)*; [`seguridad.md`](seguridad.md) |
-| F4 · Dirección pública en incógnito | *(completar)* | Video, minuto *(completar)*; [`despliegue.md`](despliegue.md) |
+| F4 · Dirección pública en incógnito | Carga con los datos DEMO en InfinityFree | Video, minuto *(completar)*; [`despliegue.md`](despliegue.md) |
 | F5 · Recorrido completo | *(completar)* | Video, minuto *(completar)* |
 
 ### Pendientes para una versión 2

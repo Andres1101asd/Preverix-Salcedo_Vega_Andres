@@ -34,7 +34,7 @@ Declaradas en [`design.md`, sección 12](../.kiro/specs/preverix-pmv/design.md).
 Comprobación de que no cambió el comportamiento: `pruebas/probar_verificador.php --confirmo` (18 de 18) y `pruebas/probar_dia5.php` (16 de 16) dan lo mismo antes y después; solo cambia el orden en que se imprimen los descartes.
 
 ## D. Despliegue
-Opción elegida y problemas: ver [`despliegue.md`](despliegue.md). *(completar: una o dos líneas de por qué elegiste esa opción)*
+InfinityFree en una cuenta nueva (`preverix-salcedo.free.nf`) para no mezclarlo con otro sitio. Problemas y soluciones en [`despliegue.md`](despliegue.md).
 
 ## E. Uso de IA en el día
 | Producto | Quién lo hizo |

@@ -4,11 +4,11 @@
 
 | Dato | Valor |
 |---|---|
-| Dirección pública | *(completar: https://…/app/ficha.php)* |
-| Opción elegida | *(Opción 1: hosting gratuito ___ · u Opción 2: XAMPP local + ngrok)* |
-| Base de datos | DEMO del Día 3 con las migraciones de los Días 4, 5 y 6 (`database/despliegue.sql`) |
-| Usuario de la base | *(completar: el que creó el panel, por ejemplo `if0_…`; nunca root)* |
-| Fecha y hora de la prueba en incógnito (F4) | *(completar)* |
+| Dirección pública | https://preverix-salcedo.free.nf/app/ficha.php (la raíz https://preverix-salcedo.free.nf/ redirige ahí) |
+| Opción elegida | Opción 1: hosting gratuito InfinityFree (cuenta nueva solo para PREVERIX) |
+| Base de datos | `if0_43659045_preverix` en `sql208.infinityfree.com`: DEMO del Día 3 con las migraciones de los Días 4, 5 y 6 (`database/despliegue-sin-disparadores.sql`) |
+| Usuario de la base | `if0_43659045` (creado por el panel; no es root). `config.php` con `'entorno' => 'produccion'` |
+| Fecha y hora de la prueba | 2026-12-09, ≈ 9:25 p. m. (hora de Lima): las nueve pantallas responden 200 sin errores de PHP ni de base |
 
 ## Qué queda en la nube y qué queda local
 | Pieza | Dónde | Por qué |
@@ -38,10 +38,13 @@
 ## Problemas encontrados
 | Problema | Qué se hizo |
 |---|---|
-| *(completar)* | *(completar)* |
+| phpMyAdmin rechazó `CREATE TRIGGER` (#1142): el hosting no da ese permiso. | Se importó `database/despliegue-sin-disparadores.sql`. En el servidor INV-6 queda en la aplicación (P4 inserta versiones nuevas), no en la base. |
+| El hosting da un solo usuario MySQL. | Las herramientas del agente usan ese usuario con la sesión en `READ ONLY` (`db_lector()`): S4 queda **parcial** en el servidor. |
+| El administrador de archivos no deja subir un archivo llamado `.env`. | El estudiante creó `.env` a mano en `htdocs` con su clave; nunca pasó por el repositorio. |
+| El subdominio nuevo tardó unos minutos en resolver (DNS). | Se esperó a que propagara. |
 
 ## Comprobaciones de seguridad del despliegue
-- [ ] La app no usa root (S4): `config.php` con `'entorno' => 'produccion'`.
-- [ ] `https://…/.env` y `https://…/prompts/estratega_v1.md` responden 403.
-- [ ] La clave de API está solo en el `.env` del servidor, fuera del repositorio.
-- [ ] Con la base apagada o una clave errónea, la pantalla no muestra rutas ni usuarios (S6).
+- [x] La app no usa root (S4): `config.php` con `'entorno' => 'produccion'`.
+- [x] `https://…/.env` y `https://…/prompts/estratega_v1.md` responden 403.
+- [x] La clave de API está solo en el `.env` del servidor, fuera del repositorio.
+- [x] Con la base apagada o una clave errónea, la pantalla no muestra rutas ni usuarios (S6).
