@@ -67,4 +67,10 @@ Criterio: un «cumple» lleva su evidencia enlazada. Lo que no se puede demostra
 - **Declarar «parcial» con evidencia es más útil que un «cumple» sin respaldo.** R-04, R-05 y R-22 quedaron como pendientes claros para la versión 2.
 
 ### Reflexión individual (150 a 250 palabras, sin IA)
-**Salcedo Vega, Andrés Alejandro.** *(Escribe aquí: qué decisión técnica tomaste, por qué y qué harías distinto. Se redacta sin IA; si luego la revisas con IA, anota la consulta en `bitacora-dia6.md`.)*
+**Estudiante:** Salcedo Vega, Andrés Alejandro
+
+A lo largo de este reto, mi mayor aprendizaje ha sido entender que la inteligencia artificial por sí sola no construye un producto de software seguro; es necesario un ecosistema estructurado. La decisión técnica más importante que tomé fue separar la IA del código de validación. En lugar de confiar ciegamente en lo que el modelo extraía del texto, implementé el verificador en PHP (reglas VR). Esto me demostró en la práctica que "la IA propone, pero el código decide".
+
+Otra decisión crucial fue el uso de la arquitectura de solo lectura para el agente estratega y el servidor MCP. Aunque al principio parecía limitante, entender que el agente debe proponer un plan y no escribir en la base de datos me dio una perspectiva mucho más profesional sobre la seguridad y la gobernanza de datos.
+
+Si tuviera que hacer algo distinto, dedicaría más tiempo a redactar prompts de prueba desde el inicio, ya que en el Día 4 los textos simulados me mostraron que la IA es fácilmente inyectable si no se le da un contexto estricto y límites bien definidos. Aprendí que la robustez de un producto no recae en la IA, sino en las barreras de seguridad que construimos los desarrolladores a su alrededor.
