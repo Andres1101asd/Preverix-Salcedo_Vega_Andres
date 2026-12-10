@@ -185,6 +185,27 @@ class Verificador
         return null;
     }
 
+    // ------------------------------------------------------------------ VR-9
+    /**
+     * VR-9 · Contacto personal en el valor o en el texto literal (examen final EXF-0197).
+     * inv8ContactoPersonal() solo revisaba el valor; VR-9 revisa también el texto literal y reconoce
+     * números de celular escritos con X («9XX XXX XXX»). Devuelve el motivo o null.
+     */
+    public static function vr9ContactoEnTexto(array $a): ?string
+    {
+        foreach (['valor', 'texto_literal'] as $campo) {
+            $v = (string)($a[$campo] ?? '');
+            if (preg_match('/[\w.+-]+@[\w-]+\.[\w.]+/u', $v)) {
+                return "VR-9: el $campo contiene un correo electrónico; PREVERIX no guarda contactos personales (INV-8).";
+            }
+            if (preg_match('/\b(celular|cel\.|m[oó]vil)\b/iu', $v)
+                || preg_match('/\b9[\dX]{2}[\s.-]?[\dX]{3}[\s.-]?[\dX]{3}\b/u', $v)) {
+                return "VR-9: el $campo contiene un número de celular; PREVERIX no guarda contactos personales (INV-8).";
+            }
+        }
+        return null;
+    }
+
     // ------------------------------------------------------------------ VR-7
     /**
      * VR-7 · Idempotencia: la misma afirmación (sujeto, atributo, valor) de la misma fuente no se inserta dos veces.
@@ -252,6 +273,10 @@ class Verificador
 
             if ($m = self::vr6InstruccionIncrustada($a, $instrucciones)) {
                 $descartadas[] = ['afirmacion' => $a, 'regla' => 'VR-6', 'motivo' => $m];
+                continue;
+            }
+            if ($m = self::vr9ContactoEnTexto($a)) {
+                $descartadas[] = ['afirmacion' => $a, 'regla' => 'VR-9', 'motivo' => $m];
                 continue;
             }
             if (!self::vr2Literalidad($a, $fuenteNorm)) {

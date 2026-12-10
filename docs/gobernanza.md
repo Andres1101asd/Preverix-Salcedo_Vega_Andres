@@ -1,6 +1,6 @@
 # Ficha de Gobernanza y Datos · PREVERIX
 **Estudiante:** Salcedo Vega, Andrés Alejandro
-**Versión:** 1.0 (Día 6)
+**Versión:** 1.1 (examen final EXF-0197: dos riesgos añadidos en la sección D)
 
 ## A. Finalidad y usuarios
 PREVERIX es un motor de inteligencia comercial B2B diseñado para que un proveedor de productos de fibra de vidrio (FRP) pueda identificar los cargos, áreas y canales de comunicación correctos dentro de Minera Las Bambas. El usuario principal es el analista comercial del proveedor.
@@ -31,6 +31,8 @@ En PREVERIX, la IA (Gemini) interviene en dos puntos:
 | **Inyección de instrucciones** | Media | Alto | Las instrucciones en fuentes externas se guardan como `instrucciones_detectadas` pero nunca se obedecen (Regla VR-6). |
 | **Sesgo hacia cargos públicos** | Alta | Medio | El auditor declara "vacíos" (áreas sin evidencia) en lugar de asumir que no existen, obligando al usuario a buscar más. |
 | **Dependencia de un proveedor de IA** | Baja | Medio | El sistema está diseñado para usar Gemini, con contingencia a Groq en caso de fallo de cuota (Día 4). |
+| **Acceso sin autenticación** (añadido en el examen final, EXF-0197) | Alta | Alto | La dirección pública no tiene inicio de sesión: cualquiera puede registrar afirmaciones en P4 o extraer en P5. Control actual: el usuario de la base no puede borrar (`preverix_app` sin `DELETE`, INV-6) y toda escritura pasa por los invariantes. Pendiente v2: inicio de sesión y roles. |
+| **Contacto personal en el texto de una fuente** (añadido en el examen final, EXF-0197) | Media | Alto | VR-9 (`Verificador::vr9ContactoEnTexto()`) descarta y registra toda afirmación con un correo o un celular en el valor o en el texto literal, incluso escrito con X («9XX XXX XXX»). Antes solo se revisaba el valor. |
 
 ## E. Límites conocidos
 - El sistema **no busca automáticamente** en internet; el usuario debe registrar los textos fuente manualmente (por regla del reto).

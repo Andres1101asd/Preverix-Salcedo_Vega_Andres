@@ -85,6 +85,10 @@ Requisitos: XAMPP con Apache y MySQL/MariaDB encendidos.
 16. Ataques con Gemini: `C:\xampp\php\php.exe tests\ataques\procesar_ataques.php --confirmo`.
 17. Despliegue: [`docs/despliegue.md`](docs/despliegue.md).
 
+**Examen final (EXF-0197)**
+
+18. phpMyAdmin → **Importar** → `database/migracion-examen.sql` (agrega VR-9 a los descartes). Respuestas en [`docs/examen-final/`](docs/examen-final/respuestas.md).
+
 | Pantalla | Archivo |
 |---|---|
 | P1 · Ficha de expediente | `app/ficha.php` |
