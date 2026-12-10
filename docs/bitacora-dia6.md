@@ -18,7 +18,7 @@ Ejecución: `C:\xampp2\php\php.exe phpunit.phar` desde la raíz del repositorio 
 **Control de calidad de las pruebas:** se rompió el código a propósito dos veces para comprobar que las pruebas fallan: (1) VR-4 asignando «Confirmado por el cliente» a un tercero → fallaron 2 pruebas; (2) el auditor contando «Reportado por tercero» como evidencia del cliente → falló 1 prueba. Con el código restaurado, 36 de 36 en verde. Ninguna prueba se «arregló» cambiando lo que espera.
 
 ## B. Batería de ataques
-ATQ-1 y ATQ-2 se usaron tal cual. ATQ-3, ATQ-4 y ATQ-5: *(completar: «los redacté yo» o «partí del borrador del agente y los reescribí así: …»)*. Resultados en `docs/seguridad.md` (S5), `docs/ataques-resultado-simulado.md` (peor caso) y resultado con Gemini resumido en `seguridad.md`, S5 (5 de 5 neutralizados).
+ATQ-1 y ATQ-2 se usaron tal cual. ATQ-3, ATQ-4 y ATQ-5: los redactó el agente de código siguiendo la descripción del Documento 6; el estudiante los revisó pero no alcanzó a reescribirlos antes de la entrega. Resultados en `docs/seguridad.md` (S5), `docs/ataques-resultado-simulado.md` (peor caso) y resultado con Gemini resumido en `seguridad.md`, S5 (5 de 5 neutralizados).
 
 ## C. Enmiendas
 Declaradas en [`design.md`, sección 12](../.kiro/specs/preverix-pmv/design.md).
@@ -41,9 +41,15 @@ InfinityFree en una cuenta nueva (`preverix-salcedo.free.nf`) para no mezclarlo 
 |---|---|
 | Pruebas PHPUnit | Generadas con el agente de código (Claude). Cada una tiene un nombre que dice qué comprueba; el estudiante las revisó y debe poder explicarlas. |
 | Enmiendas D6-01 a D6-05 y revisión S1 a S6 | El agente de código las programó y ejecutó contra una base local; el estudiante las revisó, fusionó el PR y repitió S1, S2 y los ataques en su XAMPP y en la dirección pública. |
-| ATQ-3, ATQ-4 y ATQ-5 | *(completar)* |
+| ATQ-3, ATQ-4 y ATQ-5 | Borradores del agente de código, revisados por el estudiante (no reescritos por tiempo). |
 | `gobernanza.md` y reflexión del acta | Redactadas por el estudiante sin IA. *(Si las revisaste con IA, anota aquí la consulta: qué pediste y qué cambiaste.)* |
+| Lecciones aprendidas del acta | Redactadas por el agente de código a pedido del estudiante. |
+| Despliegue en InfinityFree | El agente creó la base, importó la DEMO y subió los archivos con la sesión del estudiante; el estudiante resolvió el captcha, creó la cuenta y escribió la contraseña y la clave en el servidor. |
 | Acta (partes 1 a 3), `seguridad.md`, `despliegue.md` | Borrador del agente con la evidencia enlazada; el estudiante completó los resultados en vivo y la dirección pública. |
 
 Instrucciones dadas al agente de código (resumidas):
-1. «Ahora sí, con el día final acabamos; hay que dejarlo fino para la presentación de esta prueba final.» *(agrega las demás con tus palabras)*
+1. «Ahora sí, con el día final acabamos; hay que dejarlo fino para la presentación de esta prueba final.»
+2. «Toma acceso a mi ordenador y corre phpunit.phar» → el agente copió los archivos a XAMPP y corrió PHPUnit, los ataques y `probar_dia5.php`.
+3. «Cambia el estilo para que se vea como una web real de una empresa seria» → menú lateral y estilo nuevo, sin cambiar funciones.
+4. «Sube a InfinityFree en una cuenta nueva para que no choque con la otra» → `preverix-salcedo.free.nf`.
+5. «Fusiona y crea la release; completa las lecciones.»

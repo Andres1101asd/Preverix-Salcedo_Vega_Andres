@@ -59,7 +59,12 @@ Criterio: un «cumple» lleva su evidencia enlazada. Lo que no se puede demostra
 5. Reemplazar los patrones del detector de instrucciones por una lista mantenida y probada con más ataques.
 
 ### Lecciones aprendidas
-*(completar con tus palabras: 3 a 5 viñetas sobre el reto)*
+*Redactadas con apoyo del agente de código a partir de lo ocurrido en el reto (ver `bitacora-dia6.md`, bloque E).*
+- **La IA propone y el código decide.** Las garantías más fuertes del PMV no dependen del prompt: el estado de evidencia lo asigna VR-4 según el tipo de fuente, así que ni un modelo que obedece un ataque puede subirlo.
+- **Probar el código que decide exige separarlo de la base y de la API.** Las reglas que estaban mezcladas con escrituras (VR-7, VR-8, auditor, plan) solo se pudieron cubrir con PHPUnit después de las enmiendas D6-01 a D6-03.
+- **Un ataque real encuentra huecos que la especificación no previó.** El detector de respaldo no reconocía tres de los cinco ataques y nada impedía guardar un WhatsApp extraído de una fuente; la batería los mostró antes del despliegue.
+- **El despliegue cambia las garantías.** El hosting gratuito no permite disparadores ni un segundo usuario MySQL: INV-6 y el usuario de solo lectura quedan más débiles en el servidor que en XAMPP, y eso se declara como parcial.
+- **Declarar «parcial» con evidencia es más útil que un «cumple» sin respaldo.** R-04, R-05 y R-22 quedaron como pendientes claros para la versión 2.
 
 ### Reflexión individual (150 a 250 palabras, sin IA)
 **Salcedo Vega, Andrés Alejandro.** *(Escribe aquí: qué decisión técnica tomaste, por qué y qué harías distinto. Se redacta sin IA; si luego la revisas con IA, anota la consulta en `bitacora-dia6.md`.)*
