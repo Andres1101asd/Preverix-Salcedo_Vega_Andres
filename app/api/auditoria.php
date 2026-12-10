@@ -11,5 +11,5 @@ try {
     $r['hay_vacios'] = $r['total_vacios'] > 0;
     api_responder(200, $r);
 } catch (Throwable $e) {
-    api_responder(500, ['error' => $e->getMessage()]);
+    api_responder(500, ['error' => mensaje_seguro($e), 'referencia' => registrar_error($e)]);
 }

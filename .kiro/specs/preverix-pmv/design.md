@@ -562,3 +562,14 @@ Cambios hechos al construir el auditor, el agente estratega y el flujo de n8n. C
 | Validación del plan R01 | `app/lib/ValidadorPlan.php` | `ValidadorPlan::validar()` |
 | El agente propone, la persona acepta, el código escribe | `app/agente.php` | acción `aceptar` (revalida y guarda en `plan_r01` y `accion`) |
 | Informe ≤ 1000 caracteres, guardado como dato | `app/api/informe.php` | validación de longitud y token; `app/informes.php` lo muestra escapado |
+
+## 12. Enmiendas del Día 6 · Calidad, seguridad y demostración
+No se agregó ninguna función nueva al PMV. Los cambios separan reglas para poder probarlas sin base ni API (Documento 6, sección 3) y corrigen lo que encontró la revisión de seguridad (`docs/seguridad.md`). Están declarados en `docs/bitacora-dia6.md`, bloque C.
+
+| Código | Qué decía | Qué dice ahora | Por qué |
+|---|---|---|---|
+| D6-01 | `Verificador::procesar()` decidía y escribía en la base en el mismo bucle; VR-7 y VR-8 solo existían con la base. | `Verificador::decidir()` aplica VR-6, VR-2, VR-5, INV-8, VR-7 (dentro de la respuesta) y VR-3/VR-4 sin base ni API; `procesar()` solo escribe lo que `decidir()` aceptó. `vr7Idempotencia()` recibe la búsqueda como parámetro opcional; `vr8Descarte()` arma la fila del descarte. Comportamiento igual: `pruebas/probar_verificador.php` da las mismas 18 comprobaciones `[OK]`. | Probar VR-1 a VR-8 con PHPUnit y JSON escritos a mano. |
+| D6-02 | `Auditor::evaluar()` leía siempre los cargos de la base. | Parámetro opcional `$cargosCelda`; si es null, los lee de la base como antes. | Probar los estados de celda y la frase de cierre sin base. |
+| D6-03 | `ValidadorPlan::validar()` buscaba citas y cargos directamente en la base. | Parámetros opcionales `$buscarAfirmacion` y `$buscarCargo`; por defecto, las mismas consultas. | Probar el plan R01 con datos fijos. |
+| D6-04 | El detector de respaldo de VR-6 no reconocía órdenes como las de ATQ-2, ATQ-4 y ATQ-5; un WhatsApp o un correo extraído de una fuente se podía guardar como afirmación. | Patrones ampliados en `Verificador::detectarInstrucciones()`; nueva regla `Verificador::inv8ContactoPersonal()` que descarta correos, teléfonos, WhatsApp, Telegram y redes sociales con la regla `INV-8` (`database/migracion-dia6.sql` agrega `INV-8` al ENUM `descarte.regla`). | Batería de ataques (S5) e INV-8. |
+| D6-05 | Los errores de PDO llegaban a la pantalla con ruta, traza y usuario; la app podía desplegarse con root. | `app/lib/errores.php`: mensaje genérico con código de referencia y detalle solo en el registro. `config.php` tiene `'entorno'`; en `produccion` la app rechaza root. Nuevo usuario `preverix_app` (`database/usuario-app.sql`: `SELECT, INSERT, UPDATE`). | S4 y S6. |

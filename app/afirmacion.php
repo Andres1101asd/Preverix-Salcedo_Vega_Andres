@@ -77,7 +77,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $enlace = 'detalle.php?tipo=' . $tipo . '&id=' . (int)$sid;
         } catch (PDOException $ex) {
             $pdo->rollBack();
-            $errores[] = 'La base de datos rechazó la operación: ' . $ex->getMessage();
+            registrar_error($ex);
+            $errores[] = 'La base de datos rechazó la operación: ' . mensaje_seguro($ex);
         }
     }
 }

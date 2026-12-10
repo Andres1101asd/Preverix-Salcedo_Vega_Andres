@@ -86,10 +86,11 @@ class Auditor
     /**
      * Función pura: decide el estado de cada celda con las reglas de la sección 3.
      * Devuelve el contrato del design.md (sección 3.2): celdas, vacíos con motivo y tarea, y declaración.
+     * $cargosCelda permite evaluar sin base (Día 6, enmienda D6-02); si es null se leen de la base.
      */
-    public static function evaluar(int $expedienteId, array $celdas, array $afirmaciones): array
+    public static function evaluar(int $expedienteId, array $celdas, array $afirmaciones, ?array $cargosCelda = null): array
     {
-        $cargosCelda = self::cargosPorCelda();
+        $cargosCelda ??= self::cargosPorCelda();
         $salidaCeldas = [];
         $vacios = [];
         foreach ($celdas as $c) {

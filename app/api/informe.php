@@ -31,5 +31,5 @@ try {
     $st->execute([$resumen, $total]);
     api_responder(201, ['ok' => true, 'informe_id' => (int)db()->lastInsertId(), 'caracteres' => mb_strlen($resumen)]);
 } catch (Throwable $e) {
-    api_responder(500, ['error' => $e->getMessage()]);
+    api_responder(500, ['error' => mensaje_seguro($e), 'referencia' => registrar_error($e)]);
 }

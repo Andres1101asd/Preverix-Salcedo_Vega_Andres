@@ -69,7 +69,7 @@ class AgenteEstratega
                 try {
                     $resultado = Herramientas::ejecutar((string)$fc['name'], $args);
                 } catch (Throwable $e) {
-                    $resultado = ['error' => $e->getMessage()];
+                    $resultado = ['error' => mensaje_seguro($e)];
                 }
                 $estado['transcripcion'][] = ['tipo' => 'herramienta', 'nombre' => $fc['name'], 'args' => $args,
                                               'resultado' => $resultado, 'hora' => date('H:i:s')];

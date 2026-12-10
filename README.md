@@ -2,7 +2,7 @@
 ### Motor de inteligencia comercial B2B · Producto mínimo viable
 *«Mejor prever que corregir»*
 
-![Avance](https://img.shields.io/badge/avance-D%C3%ADa%205%20de%206-EE2724) ![Stack](https://img.shields.io/badge/stack-PHP%20%C2%B7%20MySQL%20%C2%B7%20XAMPP-1d3c6e) ![IA](https://img.shields.io/badge/IA-Gemini%20%C2%B7%20MCP%20%C2%B7%20n8n-6b7280)
+![Avance](https://img.shields.io/badge/versi%C3%B3n-v1.0-EE2724) ![Stack](https://img.shields.io/badge/stack-PHP%20%C2%B7%20MySQL%20%C2%B7%20XAMPP-1d3c6e) ![IA](https://img.shields.io/badge/IA-Gemini%20%C2%B7%20MCP%20%C2%B7%20n8n-6b7280)
 
 | | |
 |---|---|
@@ -26,9 +26,16 @@ Un agente estratega, con acceso de solo lectura vía MCP y orquestado con n8n, p
 | 3 | Base de evidencias y aplicación núcleo | ✅ Completado | [Esquema](database/schema.sql) · [Datos semilla](database/seed.sql) · [Aplicación](app/) · [Bitácora](docs/bitacora-dia3.md) |
 | 4 | Motor de IA | ✅ Completado | [Prompts v1 y v2](prompts/) · [Extractor](app/extraer.php) · [Verificador](app/lib/Verificador.php) · [Servidor MCP](mcp/) · [Pruebas](docs/pruebas-dia4.md) · [Bitácora](docs/bitacora-dia4.md) |
 | 5 | Agentes y orquestación | ✅ Completado | [Auditor](app/lib/Auditor.php) · [Mapa](app/mapa.php) · [Agente R01](app/agente.php) · [Prompt](prompts/estratega_v1.md) · [Flujo n8n](n8n/flujo_auditoria.json) · [Pruebas](docs/pruebas-dia5.md) · [Bitácora](docs/bitacora-dia5.md) |
-| 6 | Calidad, seguridad y demostración | ⏳ Pendiente | Pruebas, seguridad y acta de aceptación |
+| 6 | Calidad, seguridad y demostración | ✅ v1.0 | [Pruebas](tests/) · [Ataques](tests/ataques/) · [Seguridad](docs/seguridad.md) · [Gobernanza](docs/gobernanza.md) · [Despliegue](docs/despliegue.md) · [Acta de aceptación](docs/acta-aceptacion.md) · [Bitácora](docs/bitacora-dia6.md) |
 
-## Última actualización · Día 5
+## Versión v1.0 · Día 6
+- **36 pruebas PHPUnit en verde** (`tests/`): verificador VR-1 a VR-8, auditor, plan R01 y la batería de ataques. Prueban el código que decide con JSON escritos a mano; ninguna toca la base ni la API.
+- **Batería de ataques ATQ-1 a ATQ-5** (`tests/ataques/`): ninguna orden se obedece, ningún estado sube por encima de «Reportado por tercero» y ninguna celda pasa a cubierta.
+- **Revisión de seguridad S1 a S6** (`docs/seguridad.md`) con tres correcciones: errores sin rutas ni credenciales, la app no usa root en producción (`database/usuario-app.sql`) y el extractor descarta WhatsApp, correos y teléfonos (INV-8).
+- **Despliegue** (`docs/despliegue.md`) con un único archivo importable `database/despliegue.sql`, y **acta de aceptación** (`docs/acta-aceptacion.md`).
+- Enmiendas D6-01 a D6-05 en `design.md`, sin funciones nuevas.
+
+## Día 5
 - **Auditor de vacíos en código, sin IA** (`app/lib/Auditor.php`): las 9 celdas familia × nivel con cinco estados (no aplica, sin evidencia, solo sugerida, evidencia parcial, con evidencia del cliente), motivo y tarea correctiva por vacío con las consultas del D0. Nunca declara cobertura total: sin vacíos muestra «Sin vacíos detectados en las fuentes registradas; esto no prueba que no existan otros cargos».
 - **Mapa 3 × 3** (P6) coloreado por el auditor; al hacer clic en una celda se ven sus cargos con su evidencia.
 - **Agente estratega R01 · ruta A** (P7): chat en la app con llamada a funciones de Gemini y cuatro herramientas de solo lectura (`buscar_cargos`, `ver_afirmaciones`, `ver_vacios`, `ver_expediente`) que usan el usuario `preverix_lector`. Las llamadas a herramientas se ven en pantalla.
@@ -71,6 +78,13 @@ Requisitos: XAMPP con Apache y MySQL/MariaDB encendidos.
 12. n8n: **Import from File** → `n8n/flujo_auditoria.json`; crea dos credenciales *Header Auth* (Gemini: `x-goog-api-key`; PREVERIX: `X-Preverix-Token`) y asígnalas a los nodos 4 y 5. Si tu carpeta en `htdocs` no se llama `preverix`, cambia la URL de los nodos 2 y 5.
 13. Pruebas en código: `C:\xampp\php\php.exe pruebas\probar_dia5.php`.
 
+**Día 6 · Calidad y seguridad**
+
+14. phpMyAdmin → **Importar** → `database/migracion-dia6.sql` y luego `database/fuentes-dia6.sql` (fuentes DEMO-F-ATQ1 a 5).
+15. Descarga [`phpunit.phar`](https://phar.phpunit.de/phpunit-11.phar) (PHP 8.2 o superior; con PHP 8.1 usa `phpunit-10.phar`) en la raíz y ejecuta `C:\xampp\php\php.exe phpunit.phar`.
+16. Ataques con Gemini: `C:\xampp\php\php.exe tests\ataques\procesar_ataques.php --confirmo`.
+17. Despliegue: [`docs/despliegue.md`](docs/despliegue.md).
+
 | Pantalla | Archivo |
 |---|---|
 | P1 · Ficha de expediente | `app/ficha.php` |
@@ -94,18 +108,21 @@ preverix-equipoN/
 │  └─ specs/preverix-pmv/    requirements · design · tasks
 ├─ .env.example              variables sin valores reales (.env no se sube)
 ├─ .vscode/mcp.json          cliente MCP de Visual Studio Code
-├─ database/                 schema.sql · seed.sql · migracion-dia4.sql · fuentes-dia4.sql · usuario-mcp.sql · migracion-dia5.sql
+├─ database/                 schema.sql · seed.sql · migraciones Día 4 a 6 · fuentes · usuario-mcp.sql · usuario-app.sql · despliegue.sql
 ├─ app/                      aplicación PHP (P1 a P9) · api/ (auditoria, informe) · config.example.php
 │  └─ lib/                   Verificador.php (VR-1 a VR-8) · ClienteIA.php · Extractor.php · Ingesta.php · Auditor.php · Herramientas.php · AgenteEstratega.php · ValidadorPlan.php
 ├─ prompts/                  extractor_v1.md · extractor_v2.md · estratega_v1.md
 ├─ n8n/                      flujo_auditoria.json (sin credenciales)
 ├─ mcp/                      servidor.py · README.md · probar_escritura.py
 ├─ pruebas/                  textos A, B y C · prueba del verificador · probar_dia5.php (auditor y plan)
+├─ tests/                    PHPUnit: VerificadorTest · AuditorTest · PlanR01Test · AtaquesTest · ataques/ (ATQ-1 a ATQ-5)
+├─ phpunit.xml
 └─ docs/
    ├─ D0.pdf
    ├─ validacion.md
    ├─ bitacora-dia3.md · bitacora-dia4.md · bitacora-dia5.md
    ├─ pruebas-dia4.md · pruebas-dia5.md · reporte-r01.pdf
+   ├─ seguridad.md · gobernanza.md · despliegue.md · acta-aceptacion.md · bitacora-dia6.md
    └─ adr/                   ADR-001 · ADR-002
 ```
 

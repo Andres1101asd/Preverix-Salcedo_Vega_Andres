@@ -1,16 +1,24 @@
 <?php
 // Conexión PDO con sentencias preparadas y modo estricto de MySQL.
+require_once __DIR__ . '/errores.php';
 function db(): PDO
 {
     // Día 5: mientras el agente ejecuta una herramienta, TODA consulta usa el usuario de solo lectura.
     if (!empty($GLOBALS['__preverix_solo_lectura'])) return db_lector();
     static $pdo = null;
     if ($pdo === null) {
+        // Las pruebas de PHPUnit (tests/) nunca deben tocar la base: si una lo intenta, falla en lugar de escribir.
+        if (defined('PREVERIX_PRUEBAS')) throw new LogicException('Una prueba intentó conectarse a la base.');
         $archivo = __DIR__ . '/../config.php';
         if (!file_exists($archivo)) {
             die('Falta app/config.php. Copia app/config.example.php como app/config.php.');
         }
         $c = require $archivo;
+        // Día 6 · S4: en el despliegue la aplicación nunca se conecta como root (usuario con permisos mínimos,
+        // database/usuario-app.sql). En XAMPP local se permite root para no romper la instalación del curso.
+        if (($c['entorno'] ?? 'local') === 'produccion' && strtolower((string)$c['db_user']) === 'root') {
+            throw new RuntimeException('En producción la aplicación no usa root: crea el usuario de database/usuario-app.sql.');
+        }
         $dsn = "mysql:host={$c['db_host']};port={$c['db_port']};dbname={$c['db_name']};charset=utf8mb4";
         $pdo = new PDO($dsn, $c['db_user'], $c['db_pass'], [
             PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
@@ -45,8 +53,8 @@ function db_lector(): PDO
                 PDO::ATTR_EMULATE_PREPARES   => false,
             ]);
         } catch (PDOException $e) {
-            throw new RuntimeException('No se pudo conectar con el usuario de solo lectura ' . $usuario
-                . ' (revisa MCP_DB_PASS en .env y database/usuario-mcp.sql): ' . $e->getMessage());
+            registrar_error($e);
+            throw new RuntimeException('No se pudo conectar con el usuario de solo lectura (revisa MCP_DB_PASS en .env y database/usuario-mcp.sql).');
         }
         $pdo->exec('SET SESSION TRANSACTION READ ONLY');
     }

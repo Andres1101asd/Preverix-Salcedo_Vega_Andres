@@ -1,6 +1,9 @@
-# Apache (XAMPP): el repositorio vive dentro de htdocs, así que se bloquea
+# Apache (XAMPP y hosting): el repositorio vive dentro de htdocs, así que se bloquea
 # el acceso web a secretos y a carpetas que no son la aplicación.
-<FilesMatch "^\.env">
+# Día 6: funciona tanto en una subcarpeta (/preverix/...) como en la raíz del hosting (/...),
+# se agregan tests/ y phpunit.xml, y se desactiva el listado de carpetas.
+Options -Indexes
+<FilesMatch "^(\.env.*|\.git.*|phpunit\.xml|composer\.(json|lock)|.*\.phar)$">
     Require all denied
 </FilesMatch>
-RedirectMatch 403 ^/[^/]+/(mcp|prompts|database|pruebas|n8n|\.git|\.kiro|\.vscode)(/|$)
+RedirectMatch 403 ^(/[^/]+)?/(mcp|prompts|database|pruebas|tests|n8n|\.git|\.kiro|\.vscode)(/|$)

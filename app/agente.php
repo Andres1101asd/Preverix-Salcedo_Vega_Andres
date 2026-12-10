@@ -66,11 +66,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     } catch (Throwable $e) {
         if (db()->inTransaction()) db()->rollBack();
-        $error = $e->getMessage();
+        registrar_error($e);
+        $error = mensaje_seguro($e);
     }
 }
 
-try { $prompt = AgenteEstratega::cargarPrompt()['version']; } catch (Throwable $e) { $prompt = 'sin prompt'; $error ??= $e->getMessage(); }
+try { $prompt = AgenteEstratega::cargarPrompt()['version']; } catch (Throwable $e) { $prompt = 'sin prompt'; $error ??= mensaje_seguro($e); }
 
 /** Texto del agente: escapado (nunca se interpreta como HTML) con negritas y saltos de línea. */
 function texto_agente(string $t): string
