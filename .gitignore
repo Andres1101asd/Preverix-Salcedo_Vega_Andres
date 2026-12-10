@@ -28,3 +28,8 @@ Thumbs.db
 
 # Configuración local de la app (credenciales)
 app/config.php
+
+# PHPUnit (se descarga aparte)
+*.phar
+.phpunit.result.cache
+.phpunit.cache/

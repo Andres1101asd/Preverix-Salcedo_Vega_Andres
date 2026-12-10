@@ -43,7 +43,8 @@ if (($_POST['accion'] ?? '') === 'extraer') {
     try {
         $resultado = Extractor::ejecutar((int)($_POST['fuente_id'] ?? 0), (string)($_POST['texto'] ?? ''));
     } catch (Throwable $e) {
-        $errores[] = $e->getMessage();
+        registrar_error($e);
+        $errores[] = mensaje_seguro($e);
     }
 }
 

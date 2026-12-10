@@ -7,4 +7,6 @@ return [
     'db_name' => 'preverix',
     'db_user' => 'root',
     'db_pass' => '',          // XAMPP trae root sin contraseña por defecto
+    // 'local' en XAMPP. En el despliegue: 'produccion' y un usuario distinto de root (database/usuario-app.sql).
+    'entorno' => 'local',
 ];

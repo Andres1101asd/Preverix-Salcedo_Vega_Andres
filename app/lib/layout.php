@@ -30,7 +30,7 @@ function cabecera(string $titulo, string $activa): void
 
 function pie(): void
 {
-    echo '</main><footer>PMV PREVERIX · Día 5 · Las personas, cargos y fuentes con código DEMO- son simulados.</footer></body></html>';
+    echo '</main><footer>PMV PREVERIX v1.0 · Las personas, cargos y fuentes con código DEMO- son simulados.</footer></body></html>';
 }
 
 function aviso(string $tipo, string $texto): void

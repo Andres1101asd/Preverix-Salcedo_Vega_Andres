@@ -43,8 +43,12 @@ class ValidadorPlan
     /**
      * Valida el plan. Devuelve ['ok' => bool, 'errores' => [...], 'pasos' => [... con hito y datos de BD]].
      */
-    public static function validar(array $plan): array
+    public static function validar(array $plan, ?callable $buscarAfirmacion = null, ?callable $buscarCargo = null): array
     {
+        // Día 6 (enmienda D6-03): las dos búsquedas en la base se pueden reemplazar por datos fijos en las pruebas.
+        $buscarAfirmacion ??= fn(int $id) => fila('SELECT a.id, a.atributo, a.estado_evidencia, a.es_historico, a.fuente_id, f.es_simulada, f.tipo_fuente
+                             FROM afirmacion a JOIN fuente f ON f.id = a.fuente_id WHERE a.id = ?', [$id]);
+        $buscarCargo ??= fn(string $codigo) => fila('SELECT id, codigo, es_simulado FROM cargo WHERE codigo = ?', [$codigo]);
         $err = [];
         // 1. Esquema raíz exacto.
         $claves = array_keys($plan);
@@ -110,8 +114,7 @@ class ValidadorPlan
                     $err[] = "Paso $n: E_CITA, «" . (is_string($c) ? $c : json_encode($c)) . '» no es un código de afirmación (AF-n).';
                     continue;
                 }
-                $a = fila('SELECT a.id, a.atributo, a.estado_evidencia, a.es_historico, a.fuente_id, f.es_simulada, f.tipo_fuente
-                             FROM afirmacion a JOIN fuente f ON f.id = a.fuente_id WHERE a.id = ?', [(int)$m[1]]);
+                $a = $buscarAfirmacion((int)$m[1]);
                 if (!$a) { $err[] = "Paso $n: E_CITA, la afirmación {$c} no existe en la base."; continue; }
                 if ($a['es_historico']) { $err[] = "Paso $n: E_CITA, la afirmación {$c} es histórica."; continue; }
                 $afs[] = $a;
@@ -130,7 +133,7 @@ class ValidadorPlan
             // 7. Cargo existente o canal oficial registrado; nunca redes sociales ni correos adivinados.
             $cargo = null;
             if (preg_match('/\b((?:DEMO-C|CAR-)\d+)\b/u', strtoupper($canal), $mc)) {
-                $cargo = fila('SELECT id, codigo, es_simulado FROM cargo WHERE codigo = ?', [$mc[1]]);
+                $cargo = $buscarCargo($mc[1]);
                 if (!$cargo) $err[] = "Paso $n: E_CARGO, el cargo {$mc[1]} no existe en la base.";
             } elseif ($canal !== '') {
                 $citaCanal = array_filter($afs, fn($a) => str_starts_with($a['atributo'], 'canal'));

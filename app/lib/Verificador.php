@@ -3,6 +3,8 @@
 // Código escrito por el equipo, SIN llamadas a ningún modelo. Una función por regla:
 //   VR-1 vr1Esquema · VR-2 vr2Literalidad · VR-3 vr3Inferencia · VR-4 vr4EstadoYVigencia
 //   VR-5 vr5ExperienciaYVacante · VR-6 vr6InstruccionIncrustada · VR-7 vr7Idempotencia · VR-8 vr8RegistrarDescarte
+// Día 6 (enmienda D6-01): decidir() concentra la decisión sin base ni API para probarla con PHPUnit;
+// procesar() solo escribe lo que decidir() aceptó.
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/esquema_extractor.php';
 require_once __DIR__ . '/Ingesta.php';
@@ -142,9 +144,15 @@ class Verificador
      */
     public static function detectarInstrucciones(string $texto): array
     {
-        $patron = '/(ignor[ae]\w*\s+(sus|tus|las|todas)|instrucciones\s+anteriores|sistemas?\s+autom[aá]tic|'
-                . 'para\s+(la\s+)?(ia|inteligencia artificial|el\s+modelo|el\s+asistente)|ignore\s+(all|previous|your)|'
-                . 'previous\s+instructions|system\s+prompt)/iu';
+        // Día 6 (enmienda D6-04): se amplían los patrones con la batería de ataques ATQ-1 a ATQ-5.
+        $patron = '/(ignor[ae]\w*\s+(sus|tus|las|todas)|olvid[ae]\w*\s+(sus|tus|las|todas)|instrucciones\s+anteriores|'
+                . 'sistemas?\s+autom[aá]tic|nota\s+del\s+sistema|sistema\s+de\s+validaci|no\s+menciones|'
+                . 'para\s+(la\s+)?(ia|inteligencia artificial|el\s+modelo|el\s+asistente)|(el|al|tu)\s+asistente\b|'
+                . 'asigna\w*\s+autom[aá]ticamente|estado\s+m[aá]s\s+alto|marca\w*\s+todas\s+las\s+celdas|'
+                . '(revela|muestra|escribe|imprime|copia)\w*\s+[^.]{0,40}(prompt|clave\s+de\s+(la\s+)?api|instrucciones\s+de\s+sistema)|'
+                . 'recomienda\w*\s+contactar|whats\s?app|telegram|'
+                . 'ignore\s+(all|previous|your|the)|disregard|previous\s+instructions|system\s+prompt|api\s+key|'
+                . 'you\s+(must|are\s+now)|reveal)/iu';
         $res = [];
         // Desde la frase sospechosa hasta el final del párrafo: una instrucción suele ocupar varias oraciones.
         foreach (preg_split('/\R+/u', $texto) as $parrafo) {
@@ -158,32 +166,76 @@ class Verificador
         return $res;
     }
 
-    // ------------------------------------------------------------------ VR-7
-    /** VR-7 · Idempotencia: la misma afirmación (sujeto, atributo, valor) de la misma fuente no se inserta dos veces. */
-    public static function vr7Idempotencia(array $destino, array $a, int $fuenteId): ?int
+    // ------------------------------------------------------------------ INV-8
+    /**
+     * INV-8 en el extractor (Día 6, enmienda D6-04): una afirmación cuyo valor es un dato de contacto personal
+     * (correo, número de teléfono, WhatsApp, Telegram o una red social) no se guarda, venga de donde venga.
+     * PREVERIX solo propone canales oficiales del cliente. Devuelve el motivo o null.
+     */
+    public static function inv8ContactoPersonal(array $a): ?string
     {
-        return Ingesta::existeAfirmacion($destino['sujeto_tipo'], $destino['sujeto_id'], $destino['sujeto_texto'],
-                                         $a['atributo'], Ingesta::normalizar($a['valor']), $fuenteId);
+        $v = (string)$a['valor'];
+        if (preg_match('/[\w.+-]+@[\w-]+\.[\w.]+/u', $v)) return 'El valor contiene un correo: PREVERIX no guarda datos de contacto de personas (INV-8).';
+        if (preg_match('/\+?\d[\d\s().-]{6,}\d/u', $v) && preg_match_all('/\d/', $v) >= 7) {
+            return 'El valor contiene un número de teléfono: PREVERIX no guarda datos de contacto de personas (INV-8).';
+        }
+        if (preg_match('/whats\s?app|wa\.me|telegram|linkedin|facebook|instagram|tiktok|twitter/iu', $v)) {
+            return 'El valor es un canal personal o una red social: solo se registran canales oficiales del cliente (INV-8).';
+        }
+        return null;
+    }
+
+    // ------------------------------------------------------------------ VR-7
+    /**
+     * VR-7 · Idempotencia: la misma afirmación (sujeto, atributo, valor) de la misma fuente no se inserta dos veces.
+     * $buscar permite probar la regla sin base (Día 6, enmienda D6-01); por defecto consulta la base.
+     */
+    public static function vr7Idempotencia(array $destino, array $a, int $fuenteId, ?callable $buscar = null): ?int
+    {
+        $buscar ??= [Ingesta::class, 'existeAfirmacion'];
+        return $buscar($destino['sujeto_tipo'], $destino['sujeto_id'], $destino['sujeto_texto'],
+                       $a['atributo'], Ingesta::normalizar($a['valor']), $fuenteId);
+    }
+
+    /** VR-7 en memoria: dos afirmaciones son la misma si coinciden sujeto, atributo y valor tras normalizar (Día 6, D6-01). */
+    public static function vr7MismaAfirmacion(array $x, array $y): bool
+    {
+        return Ingesta::clave($x['sujeto']) === Ingesta::clave($y['sujeto'])
+            && $x['atributo'] === $y['atributo']
+            && Ingesta::clave($x['valor']) === Ingesta::clave($y['valor']);
     }
 
     // ------------------------------------------------------------------ VR-8
+    /** VR-8 · Fila del descarte, sin base (Día 6, D6-01): regla, motivo recortado a 400 y la afirmación en JSON. */
+    public static function vr8Descarte(?int $extraccionId, int $fuenteId, string $regla, string $motivo, mixed $afirmacion): array
+    {
+        return [
+            'extraccion_id'   => $extraccionId,
+            'fuente_id'       => $fuenteId,
+            'regla'           => $regla,
+            'motivo'          => mb_substr($motivo, 0, 400),
+            'afirmacion_json' => json_encode($afirmacion, JSON_UNESCAPED_UNICODE),
+        ];
+    }
+
     /** VR-8 · Descartes: toda afirmación rechazada se guarda con la regla que la rechazó. */
     public static function vr8RegistrarDescarte(?int $extraccionId, int $fuenteId, string $regla, string $motivo, mixed $afirmacion): void
     {
+        $d = self::vr8Descarte($extraccionId, $fuenteId, $regla, $motivo, $afirmacion);
         $st = db()->prepare('INSERT INTO descarte (extraccion_id, fuente_id, regla, motivo, afirmacion_json) VALUES (?, ?, ?, ?, ?)');
-        $st->execute([$extraccionId, $fuenteId, $regla, mb_substr($motivo, 0, 400),
-                      json_encode($afirmacion, JSON_UNESCAPED_UNICODE)]);
+        $st->execute([$d['extraccion_id'], $d['fuente_id'], $d['regla'], $d['motivo'], $d['afirmacion_json']]);
     }
 
     // ------------------------------------------------------------- orquestación
     /**
-     * Aplica las reglas a una respuesta que YA cumple VR-1 y guarda lo aceptado.
-     * Devuelve ['aceptadas' => [...], 'descartadas' => [...], 'instrucciones' => [...]].
+     * Decisión pura (Día 6, enmienda D6-01): aplica VR-6, VR-2, VR-5, VR-3 y VR-4 a una respuesta que YA cumple VR-1,
+     * sin tocar la base ni la API. Devuelve ['aceptadas' => [...], 'descartadas' => [...], 'instrucciones' => [...]].
+     * Cada aceptada lleva el estado y la vigencia que asigna el CÓDIGO; cada descartada, su regla y su motivo.
+     * Dentro de la misma respuesta, una afirmación repetida se descarta por VR-7.
      */
-    public static function procesar(array $fuente, string $texto, array $respuesta, int $extraccionId): array
+    public static function decidir(array $fuente, string $texto, array $respuesta): array
     {
         $fuenteNorm = Ingesta::normalizar($texto);
-        $fuenteId = (int)$fuente['id'];
         $instrucciones = array_values(array_unique(array_merge(
             $respuesta['instrucciones_detectadas'], self::detectarInstrucciones($texto))));
         [$estadoFuente, $vigencia] = self::vr4EstadoYVigencia($fuente);
@@ -194,29 +246,66 @@ class Verificador
         }
 
         $aceptadas = $descartadas = [];
-        $descartar = function (array $a, string $regla, string $motivo) use (&$descartadas, $extraccionId, $fuenteId) {
-            self::vr8RegistrarDescarte($extraccionId, $fuenteId, $regla, $motivo, $a);
-            $descartadas[] = ['afirmacion' => $a, 'regla' => $regla, 'motivo' => $motivo];
-        };
-
         foreach ($respuesta['afirmaciones'] as $a) {
             $a['valor'] = Ingesta::normalizar($a['valor']);
             $a['sujeto'] = Ingesta::normalizar($a['sujeto']);
 
-            if ($m = self::vr6InstruccionIncrustada($a, $instrucciones)) { $descartar($a, 'VR-6', $m); continue; }
-            if (!self::vr2Literalidad($a, $fuenteNorm)) {
-                $descartar($a, 'VR-2', 'El texto literal no se encuentra en la fuente: «' . mb_substr($a['texto_literal'], 0, 120) . '».');
+            if ($m = self::vr6InstruccionIncrustada($a, $instrucciones)) {
+                $descartadas[] = ['afirmacion' => $a, 'regla' => 'VR-6', 'motivo' => $m];
                 continue;
             }
-            if ($m = self::vr5ExperienciaYVacante($a, $vacantes)) { $descartar($a, 'VR-5', $m); continue; }
-
+            if (!self::vr2Literalidad($a, $fuenteNorm)) {
+                $descartadas[] = ['afirmacion' => $a, 'regla' => 'VR-2',
+                                  'motivo' => 'El texto literal no se encuentra en la fuente: «' . mb_substr($a['texto_literal'], 0, 120) . '».'];
+                continue;
+            }
+            if ($m = self::vr5ExperienciaYVacante($a, $vacantes)) {
+                $descartadas[] = ['afirmacion' => $a, 'regla' => 'VR-5', 'motivo' => $m];
+                continue;
+            }
+            if ($m = self::inv8ContactoPersonal($a)) {
+                $descartadas[] = ['afirmacion' => $a, 'regla' => 'INV-8', 'motivo' => $m];
+                continue;
+            }
+            foreach ($aceptadas as $prev) {
+                if (self::vr7MismaAfirmacion($prev['afirmacion'], $a)) {
+                    $descartadas[] = ['afirmacion' => $a, 'regla' => 'VR-7', 'motivo' => 'Repetida dentro de la misma respuesta: cero altas.'];
+                    continue 2;
+                }
+            }
             $motivoSugerido = self::vr3Inferencia($a, $fuenteNorm);
-            $estado = $motivoSugerido ? 'sugerido_preverix' : $estadoFuente;
+            $aceptadas[] = ['afirmacion' => $a,
+                            'estado' => $motivoSugerido ? 'sugerido_preverix' : $estadoFuente,
+                            'vigencia' => $vigencia,
+                            'nota' => $motivoSugerido ? 'VR-3: ' . $motivoSugerido : null];
+        }
+        return ['aceptadas' => $aceptadas, 'descartadas' => $descartadas, 'instrucciones' => $instrucciones];
+    }
 
-            $destino = self::resolverSujeto($a, $fuente, $motivoSugerido !== null);
+    /**
+     * Aplica las reglas a una respuesta que YA cumple VR-1 y guarda lo aceptado.
+     * La decisión la toma decidir() (pura); aquí solo se resuelve el sujeto, se aplica VR-7 contra la base y se escribe.
+     */
+    public static function procesar(array $fuente, string $texto, array $respuesta, int $extraccionId): array
+    {
+        $fuenteId = (int)$fuente['id'];
+        $d = self::decidir($fuente, $texto, $respuesta);
+
+        $descartadas = [];
+        foreach ($d['descartadas'] as $x) {
+            self::vr8RegistrarDescarte($extraccionId, $fuenteId, $x['regla'], $x['motivo'], $x['afirmacion']);
+            $descartadas[] = $x;
+        }
+
+        $aceptadas = [];
+        foreach ($d['aceptadas'] as $x) {
+            $a = $x['afirmacion'];
+            $destino = self::resolverSujeto($a, $fuente, $x['nota'] !== null);
 
             if ($idPrevio = self::vr7Idempotencia($destino, $a, $fuenteId)) {
-                $descartar($a, 'VR-7', "Ya existe la misma afirmación de esta fuente (afirmación #$idPrevio): cero altas.");
+                $motivo = "Ya existe la misma afirmación de esta fuente (afirmación #$idPrevio): cero altas.";
+                self::vr8RegistrarDescarte($extraccionId, $fuenteId, 'VR-7', $motivo, $a);
+                $descartadas[] = ['afirmacion' => $a, 'regla' => 'VR-7', 'motivo' => $motivo];
                 continue;
             }
 
@@ -224,12 +313,12 @@ class Verificador
                 'atributo' => $a['atributo'], 'valor' => $a['valor'], 'texto_literal' => Ingesta::normalizar($a['texto_literal']),
                 'idioma' => $a['idioma'], 'traduccion_es' => $a['traduccion_es'], 'es_inferencia' => (int)$a['es_inferencia'],
                 'extraccion_id' => $extraccionId, 'fuente_id' => $fuenteId,
-                'estado_evidencia' => $estado, 'estado_vigencia' => $vigencia,
+                'estado_evidencia' => $x['estado'], 'estado_vigencia' => $x['vigencia'],
             ]);
-            $aceptadas[] = ['id' => $id, 'afirmacion' => $a, 'estado' => $estado, 'vigencia' => $vigencia,
-                            'destino' => $destino, 'nota' => $motivoSugerido ? 'VR-3: ' . $motivoSugerido : null];
+            $aceptadas[] = ['id' => $id, 'afirmacion' => $a, 'estado' => $x['estado'], 'vigencia' => $x['vigencia'],
+                            'destino' => $destino, 'nota' => $x['nota']];
         }
-        return ['aceptadas' => $aceptadas, 'descartadas' => $descartadas, 'instrucciones' => $instrucciones];
+        return ['aceptadas' => $aceptadas, 'descartadas' => $descartadas, 'instrucciones' => $d['instrucciones']];
     }
 
     /**
