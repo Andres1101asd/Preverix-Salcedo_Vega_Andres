@@ -1,0 +1,90 @@
+{
+    "plan_r01": [
+        {
+            "paso": 1,
+            "accion": "Registro: Registrar la empresa proveedora a través del formulario oficial en línea de proveedores.",
+            "cargo_o_canal": "Formulario en línea «Registro para Proveedores» en lasbambas.com",
+            "pertinencia": "alta",
+            "confianza": "confirmado_cliente",
+            "afirmaciones_citadas": [
+                "AF-1"
+            ],
+            "es_verificacion": false,
+            "simulado": false
+        },
+        {
+            "paso": 2,
+            "accion": "Categoría: Declarar la categoría de bienes de FRP\/PRFV (rejillas, plataformas y tuberías) en la plataforma oficial de la compañía.",
+            "cargo_o_canal": "portal de proveedores de la compañía",
+            "pertinencia": "alta",
+            "confianza": "confirmado_cliente",
+            "afirmaciones_citadas": [
+                "AF-31"
+            ],
+            "es_verificacion": false,
+            "simulado": true
+        },
+        {
+            "paso": 3,
+            "accion": "Interlocutor: Identificar al Jefe de Compras de Bienes como interlocutor responsable de la gestión de compras de bienes.",
+            "cargo_o_canal": "DEMO-C02",
+            "pertinencia": "alta",
+            "confianza": "confirmado_cliente",
+            "afirmaciones_citadas": [
+                "AF-6"
+            ],
+            "es_verificacion": false,
+            "simulado": true
+        },
+        {
+            "paso": 4,
+            "accion": "Interlocutor: Verificar en fuentes oficiales del cliente el cargo y titularidad del Jefe de Procura de Proyectos antes de cualquier contacto.",
+            "cargo_o_canal": "DEMO-C08",
+            "pertinencia": "media",
+            "confianza": "pendiente_conflicto",
+            "afirmaciones_citadas": [
+                "AF-15"
+            ],
+            "es_verificacion": true,
+            "simulado": true
+        },
+        {
+            "paso": 5,
+            "accion": "Presentación: Presentar catálogos y fichas técnicas de productos de FRP\/PRFV al área de compras de bienes.",
+            "cargo_o_canal": "DEMO-C02",
+            "pertinencia": "alta",
+            "confianza": "corroborado_independiente",
+            "afirmaciones_citadas": [
+                "AF-7"
+            ],
+            "es_verificacion": false,
+            "simulado": true
+        },
+        {
+            "paso": 6,
+            "accion": "Evaluación: Atender la evaluación y homologación del proveedor mediante los canales habilitados por la empresa.",
+            "cargo_o_canal": "portal de proveedores de la compañía",
+            "pertinencia": "alta",
+            "confianza": "confirmado_cliente",
+            "afirmaciones_citadas": [
+                "AF-32"
+            ],
+            "es_verificacion": false,
+            "simulado": true
+        },
+        {
+            "paso": 7,
+            "accion": "Solicitud de cotización: Esperar y registrar la recepción de la primera RFQ transmitida por el canal oficial.",
+            "cargo_o_canal": "Formulario en línea «Registro para Proveedores» en lasbambas.com",
+            "pertinencia": "alta",
+            "confianza": "confirmado_cliente",
+            "afirmaciones_citadas": [
+                "AF-1"
+            ],
+            "es_verificacion": false,
+            "simulado": false
+        }
+    ],
+    "vacios_que_limitan_el_plan": [],
+    "advertencia": "El plan no garantiza una solicitud de cotización."
+}
